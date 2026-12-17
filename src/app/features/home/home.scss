@@ -1,0 +1,148 @@
+$cream: rgba(250, 240, 230, 1);
+$peach: rgba(250, 224, 198, 1);
+
+:host {
+  display: block;
+  background-color: rgba(57, 96, 57, 1);
+  color: $cream;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.hero {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  max-width: 1440px;
+  min-height: 100svh;
+  margin: auto;
+  padding: min(4svh, 40px) min(38vw, 548px) min(12svh, 124px) min(4.5vw, 64px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: clamp(0px, 16svh - 32px, 132px);
+}
+
+h1,
+h3,
+p {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font:
+    700 min(7.25vw, 104px) / 1 'Ubuntu',
+    sans-serif;
+}
+
+h3 {
+  order: -1;
+  font-size: min(3.35vw, 48px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.inspiration {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+}
+
+p {
+  font:
+    500 clamp(24px, 2.25vw, 32px) / 1.04 'Ubuntu',
+    sans-serif;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 26px;
+  border: 0;
+  font: inherit;
+  line-height: 1;
+  letter-spacing: 0;
+  transition:
+    background-color 300ms ease-out,
+    font-weight 300ms ease-out;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid $cream;
+  outline-offset: 4px;
+}
+
+.primary {
+  margin-top: min(6svh, 60px);
+  min-width: 190px;
+  background-color: $cream;
+  color: rgba(0, 128, 0, 1);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.primary:hover {
+  background-color: $peach;
+  font-weight: 700;
+}
+
+.secondary {
+  background-color: rgba(0, 0, 0, 0);
+  color: inherit;
+  font-size: 20px;
+}
+
+.secondary:hover {
+  background-color: rgba($peach, 0.16);
+}
+
+// Clip only the decorative plate stack at the edges of the frame.
+.dishes {
+  --offset: min(31.5%, 22vw, 324px);
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.dishes img {
+  position: absolute;
+  left: 80%;
+  width: min(34.5vw, 54svh, 494px);
+  height: auto;
+  translate: -50% -50%;
+}
+
+.dishes img:first-child {
+  top: calc(50% - var(--offset));
+  width: min(33.5vw, 52.5svh, 480px);
+}
+
+.dishes img:nth-child(2) {
+  top: 50%;
+}
+
+.dishes img:last-child {
+  top: calc(50% + var(--offset));
+}

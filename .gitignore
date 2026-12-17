@@ -46,6 +46,9 @@ desktop.ini
 
 # Local project instructions, checklists and design references
 /AGENTS.md
+/private/
+
+# Keep older local copies out of Git as well
 /PROJEKTPLAN.md
 /Code-a-Cuisine.md
 /Code-a-Cuisine.pdf

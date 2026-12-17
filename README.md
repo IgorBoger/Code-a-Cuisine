@@ -4,9 +4,14 @@ Code à Cuisine is an Angular project for people who want to cook with what they
 The planned app will suggest three recipes based on available ingredients, serving size, cooking
 time and dietary preferences. A public cookbook will let people revisit generated recipes.
 
-**Current status.** The Angular 22 application shell, router, SCSS and development checks are in
-place. The home page is still pending, so the browser opens on a blank page. Recipe generation
-with n8n and storage in Supabase are planned. Local development requires no API keys.
+**Current status.** The [home page](src/app/features/home/home.html) shows the desktop hero.
+Both buttons preview their visual states. Tablet and smartphone layouts will follow separately.
+Navigation, recipe generation with n8n and storage in Supabase are planned. Local development
+requires no API keys.
+
+The hero uses local [Ubuntu and Quicksand fonts](public/assets/fonts) from Fontsource.
+The hero displays the cream brand symbol. The green version serves as the favicon.
+The wordmark uses Quicksand Bold until the original typeface or complete logo is available.
 
 ## Run locally
 

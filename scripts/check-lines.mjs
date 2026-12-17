@@ -8,6 +8,7 @@ const files = globSync('**/*.{ts,html,scss,css,js,cjs,mjs,sql,md,json,yaml,yml}'
     'coverage/**',
     'out-tsc/**',
     'tmp/**',
+    'private/**',
     'Figma-Design/**',
     'n8n/**/*.json',
     '**/package-lock.json',
