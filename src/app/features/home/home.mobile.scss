@@ -1,0 +1,168 @@
+@media (width < 1024px) {
+  .hero {
+    padding: 16px 37% 5svh 4vw;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .brand img {
+    width: 36px;
+    height: auto;
+  }
+
+  .intro {
+    margin-top: clamp(0px, 7svh - 36px, 52px);
+  }
+
+  h1 {
+    font-size: min(16vw, 84px);
+    line-height: 1.14;
+    max-width: 3.7em;
+  }
+
+  h3 {
+    font-size: clamp(20px, 6vw, 36px);
+    line-height: 1.25;
+  }
+
+  h3 span {
+    display: block;
+  }
+
+  .primary {
+    margin-top: min(4svh, 36px);
+    min-width: 140px;
+    padding-inline: 16px;
+    font-size: 19px;
+  }
+
+  .inspiration {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 4vw;
+  }
+
+  p {
+    max-width: 7em;
+    line-height: 1.2;
+  }
+
+  .secondary {
+    margin-left: -16px;
+    padding-inline: 16px;
+    font-size: 16px;
+  }
+
+  .secondary img {
+    width: 22px;
+    height: auto;
+  }
+}
+
+// Only the phone design rotates the plates and crops them at the right edge.
+@media (width < 600px), (width < 1024px) and (height < 540px) {
+  .dishes img,
+  .dishes img:first-child {
+    left: 65%;
+    width: min(78vw, 42svh, 494px);
+    translate: 0 -50%;
+  }
+
+  .dishes img:first-child {
+    top: 21%;
+  }
+
+  .dishes img:nth-child(2) {
+    top: 54%;
+    translate: -2% -50%;
+    transform: rotate(-42deg) scaleX(-1);
+  }
+
+  .dishes img:nth-child(3) {
+    top: 85%;
+    translate: -6% -50%;
+    transform: rotate(65deg) scaleY(-1);
+  }
+}
+
+@media (width < 1024px) and (orientation: landscape) {
+  .hero {
+    gap: 16px;
+    padding-block: 12px;
+  }
+
+  .intro,
+  .primary {
+    margin-top: 0;
+  }
+
+  h1 {
+    font-size: min(8vw, 72px);
+    max-width: none;
+  }
+
+  h3 {
+    font-size: clamp(16px, 3.75vw, 34px);
+  }
+
+  h3 span {
+    display: inline;
+  }
+
+  .inspiration {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 0;
+  }
+
+  p {
+    font-size: 18px;
+  }
+
+  .dishes img,
+  .dishes img:first-child {
+    width: min(50svh, 38vw);
+  }
+}
+
+@media (600px <= width < 1024px) and (min-height: 540px) {
+  .hero {
+    gap: min(3svh, 32px);
+    padding: 4svh 45% 7svh 5vw;
+  }
+
+  h1 {
+    font-size: min(12vw, 10svh, 84px);
+    max-width: 3.7em;
+  }
+
+  h3 {
+    font-size: min(5vw, 36px);
+  }
+
+  h3 span {
+    display: block;
+  }
+
+  .inspiration {
+    margin-left: 0;
+  }
+
+  .dishes {
+    --offset: min(29vw, 27svh);
+  }
+
+  .dishes img,
+  .dishes img:first-child {
+    left: 77%;
+    width: min(43vw, 43svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}
