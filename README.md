@@ -4,14 +4,25 @@ Code à Cuisine is an Angular project for people who want to cook with what they
 The planned app will suggest three recipes based on available ingredients, serving size, cooking
 time and dietary preferences. A public cookbook will let people revisit generated recipes.
 
-**Current status.** The [home page](src/app/features/home/home.html) shows the desktop hero.
-Both buttons preview their visual states. Tablet and smartphone layouts will follow separately.
+**Current status.** The [home page](src/app/features/home/home.html) adapts to phones, tablets
+and desktops. At 1440 CSS pixels and above, the hero shows five dishes instead of three.
+Both buttons preview their visual states.
 Navigation, recipe generation with n8n and storage in Supabase are planned. Local development
 requires no API keys.
 
 The hero uses local [Ubuntu and Quicksand fonts](public/assets/fonts) from Fontsource.
 The hero displays the cream brand symbol. The green version serves as the favicon.
 The wordmark uses Quicksand Bold until the original typeface or complete logo is available.
+
+## Page layout
+
+Keep the background on the full-width page host or section. Use `class="page-content"`
+on the inner container that groups text, actions and illustrations. This utility in
+[styles.scss](src/styles.scss) centers the content with equal outer margins and includes
+padding in its maximum width. Apply it once per full-width section on every new page.
+
+The [shared layout variable](src/styles/_layout.scss) sets the 1440 px maximum width
+and the widescreen breakpoint. Keep page-specific image cropping in the component.
 
 ## Run locally
 

@@ -18,3 +18,19 @@ it('shows the static hero at the root URL', async () => {
   expect(actions[0].textContent).toContain('Get Started');
   expect(actions[1].textContent).toContain('Go to Cookbook');
 });
+
+/** Keeps the plate order shared by the three-dish and widescreen layouts. */
+it('renders the five decorative dishes in stacking order', () => {
+  const fixture = TestBed.createComponent(Home);
+  fixture.detectChanges();
+  const hero: HTMLElement = fixture.nativeElement;
+  const dishes = hero.querySelectorAll('.dishes img[alt=""]');
+  expect(dishes).toHaveLength(5);
+  expect(dishes[0].getAttribute('src')).toBe('assets/images/hero/chicken-rice-bowl.png');
+  expect(dishes[1].getAttribute('src')).toBe('assets/images/hero/salmon-salad.png');
+  expect(dishes[2].getAttribute('src')).toBe('assets/images/hero/steak-and-potatoes.png');
+  expect(dishes[3].getAttribute('src')).toBe('assets/images/hero/grilled-chicken-quinoa-bowl.png');
+  expect(dishes[4].getAttribute('src')).toBe(
+    'assets/images/hero/salmon-asparagus-and-potatoes.png',
+  );
+});

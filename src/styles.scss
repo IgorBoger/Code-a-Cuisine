@@ -1,3 +1,5 @@
+@use './styles/layout';
+
 @font-face {
   font-family: 'Quicksand';
   src: url('/assets/fonts/quicksand/quicksand-latin-wght-normal.woff2') format('woff2');
@@ -21,4 +23,11 @@
 
 body {
   margin: 0;
+}
+
+.page-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: layout.$content-max-width;
+  margin-inline: auto;
 }

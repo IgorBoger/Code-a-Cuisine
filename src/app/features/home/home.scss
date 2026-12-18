@@ -1,3 +1,5 @@
+@use '../../../styles/layout';
+
 $cream: rgba(250, 240, 230, 1);
 $peach: rgba(250, 224, 198, 1);
 
@@ -10,14 +12,11 @@ $peach: rgba(250, 224, 198, 1);
 
 .hero {
   position: relative;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 32px;
-  max-width: 1440px;
   min-height: 100svh;
-  margin: auto;
   padding: min(4svh, 40px) min(38vw, 548px) min(12svh, 124px) min(4.5vw, 64px);
 }
 
@@ -143,6 +142,42 @@ button:focus-visible {
   top: 50%;
 }
 
-.dishes img:last-child {
+.dishes img:nth-child(3) {
   top: calc(50% + var(--offset));
+}
+
+@media (width < layout.$content-max-width) {
+  .dishes img:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: layout.$content-max-width) {
+  .dishes {
+    display: grid;
+    justify-content: end;
+    justify-items: center;
+    grid-template-columns: min(33.33svh, 520px);
+    // Four intervals put the fifth plate's center on the bottom edge.
+    grid-template-rows: repeat(4, minmax(0, 1fr)) 0;
+    padding-block-start: min(13svh, 190px);
+    padding-inline-end: 64px;
+  }
+
+  .dishes img,
+  .dishes img:first-child {
+    position: static;
+    width: 100%;
+    translate: 0 -50%;
+  }
+
+  // The fourth PNG has a wider transparent border than the other exports.
+  .dishes img:nth-child(4) {
+    width: 115%;
+    z-index: 1;
+  }
+
+  .dishes img:last-child {
+    z-index: 2;
+  }
 }
