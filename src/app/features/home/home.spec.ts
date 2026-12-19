@@ -1,12 +1,17 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../app.routes';
+import { GenerateRecipe } from '../recipe-generator/generate-recipe/generate-recipe';
 import { Home } from './home';
 
-/** Verifies that the root URL opens the hero with both actions in preview mode. */
-it('shows the static hero at the root URL', async () => {
+/** Provides the application routes for every hero fixture that renders RouterLink. */
+beforeEach(() => {
   TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+});
+
+/** Checks the hero title and the remaining inactive cookbook action. */
+it('shows the hero at the root URL with only the cookbook action inactive', async () => {
   const harness = await RouterTestingHarness.create();
   await harness.navigateByUrl('/', Home);
   const hero = harness.routeNativeElement!;
@@ -14,9 +19,20 @@ it('shows the static hero at the root URL', async () => {
   expect(titles).toHaveLength(1);
   expect(titles[0].textContent).toBe('Code à Cuisine');
   const actions = hero.querySelectorAll('button[type="button"][aria-disabled="true"]');
-  expect(actions).toHaveLength(2);
-  expect(actions[0].textContent).toContain('Get Started');
-  expect(actions[1].textContent).toContain('Go to Cookbook');
+  expect(actions).toHaveLength(1);
+  expect(actions[0].textContent).toContain('Go to Cookbook');
+});
+
+/** Verifies the URL and the component displayed after clicking Get Started. */
+it('opens the recipe generator from the hero', async () => {
+  const harness = await RouterTestingHarness.create('/');
+  const button = harness.routeNativeElement!.querySelector<HTMLButtonElement>('button.primary')!;
+  expect(button.textContent).toContain('Get Started');
+  expect(button.getAttribute('aria-disabled')).not.toBe('true');
+  button.click();
+  await harness.fixture.whenStable();
+  expect(TestBed.inject(Router).url).toBe('/generate-recipe');
+  expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(GenerateRecipe);
 });
 
 /** Keeps the plate order shared by the three-dish and widescreen layouts. */
