@@ -1,7 +1,6 @@
 $green: rgb(30, 85, 21);
 $dark-green: rgb(16, 49, 11);
 $card: rgba(57, 96, 57, 0.3);
-$cream: rgb(250, 240, 230);
 
 :host {
   display: block;
@@ -63,128 +62,8 @@ $cream: rgb(250, 240, 230);
   gap: 32px;
 }
 
-.ingredient-form,
-.ingredient-list {
-  box-sizing: border-box;
+app-ingredient-input,
+app-ingredient-list {
   border-radius: 20px;
   background-color: $card;
-}
-
-.ingredient-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px;
-  min-height: 176px;
-  padding: 24px 32px;
-}
-
-label,
-.ingredient-list h3 {
-  display: block;
-  margin: 0 0 16px;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 20px;
-}
-
-.serving-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-input,
-select {
-  box-sizing: border-box;
-  height: 36px;
-  border: 0;
-  border-radius: 18px;
-  background-color: rgba($cream, 0.8);
-  color: inherit;
-  font: inherit;
-}
-
-input {
-  width: 100%;
-  padding-inline: 12px;
-  font-size: 16px;
-}
-
-input:focus,
-select {
-  background-color: $cream;
-}
-
-input[type='number'] {
-  width: 62px;
-  padding: 0;
-  font-size: 18px;
-  text-align: center;
-  appearance: textfield;
-}
-
-input::-webkit-inner-spin-button,
-input::-webkit-outer-spin-button {
-  appearance: none;
-}
-
-input::placeholder {
-  color: rgba($dark-green, 0.3);
-}
-
-.unit {
-  position: relative;
-}
-
-select {
-  width: 72px;
-  padding-inline: 8px 20px;
-  font-size: 16px;
-  appearance: none;
-  cursor: pointer;
-}
-
-.unit::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  translate: 0 -50%;
-  border-inline: 5px solid transparent;
-  border-top: 6px solid currentColor;
-  pointer-events: none;
-}
-
-.add-ingredient {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background-color: transparent;
-}
-
-.add-ingredient:enabled {
-  cursor: pointer;
-}
-
-.add-ingredient:enabled:hover {
-  background-color: $cream;
-}
-
-:is(input, select, button):focus-visible {
-  outline: 2px solid $dark-green;
-  outline-offset: 3px;
-}
-
-.ingredient-list {
-  min-height: 208px;
-  padding: 24px;
-}
-
-.ingredient-list ul {
-  margin: 0;
-  padding-inline-start: 20px;
 }
