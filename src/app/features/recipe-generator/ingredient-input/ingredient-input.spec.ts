@@ -29,3 +29,54 @@ it('offers three units and submits only the selected unit', () => {
   units[1].click();
   expect(new FormData(form).getAll('unit')).toEqual(['ml']);
 });
+
+/**
+ * Checks that selecting Pasta dismisses even the other matching pasta varieties.
+ * @returns {void} Verifies the rendered field and list.
+ */
+it('fills the ingredient field and hides suggestions on selection', () => {
+  const fixture = TestBed.createComponent(IngredientInput);
+  fixture.detectChanges();
+  const host: HTMLElement = fixture.nativeElement;
+  const input = host.querySelector('#ingredient') as HTMLInputElement;
+  input.value = 'Pas';
+  input.dispatchEvent(new Event('input'));
+  fixture.detectChanges();
+  host.querySelector<HTMLButtonElement>('.ingredient-preview-item')?.click();
+  fixture.detectChanges();
+  expect(input.value).toBe('Pasta');
+  expect(host.querySelector('.ingredient-preview')).toBeNull();
+});
+
+/**
+ * Confirms that the placeholder does not supply an amount after selection.
+ * @returns {void} Checks the form value and the add button.
+ */
+it('keeps the amount empty until the user enters a quantity', () => {
+  const fixture = TestBed.createComponent(IngredientInput);
+  fixture.componentInstance.selectIngredient('Pasta');
+  fixture.detectChanges();
+  const host: HTMLElement = fixture.nativeElement;
+  const button = host.querySelector('.add-ingredient') as HTMLButtonElement;
+  const amount = host.querySelector('#amount') as HTMLInputElement;
+  expect(amount.value).toBe('');
+  expect(button.disabled).toBe(true);
+  amount.value = '250';
+  amount.dispatchEvent(new Event('input'));
+  fixture.detectChanges();
+  expect(button.disabled).toBe(false);
+});
+
+/**
+ * Checks the document listener with a click outside the form.
+ * @returns {void} Verifies the native disclosure state.
+ */
+it('closes the unit menu on an outside click', () => {
+  const fixture = TestBed.createComponent(IngredientInput);
+  fixture.detectChanges();
+  const host: HTMLElement = fixture.nativeElement;
+  const unit = host.querySelector('details') as HTMLDetailsElement;
+  unit.open = true;
+  document.body.click();
+  expect(unit.open).toBe(false);
+});

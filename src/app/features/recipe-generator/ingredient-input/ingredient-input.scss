@@ -28,6 +28,18 @@ $serving-field-width: 72px;
   list-style: none;
   font-size: 16px;
   line-height: 20px;
+
+  &-item {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    border: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+  }
 }
 
 label[for] {
@@ -61,8 +73,7 @@ input:not([type='radio']) {
   font-size: 16px;
   line-height: 20px;
 
-  &:focus,
-  &.has-ingredient {
+  &:focus {
     outline: none;
     background-color: $cream;
   }
@@ -82,11 +93,6 @@ input:not([type='radio']) {
 
   &::placeholder {
     color: rgba($dark-green, 0.3);
-  }
-
-  &.has-ingredient::placeholder {
-    color: $dark-green;
-    opacity: 1;
   }
 }
 
@@ -109,6 +115,10 @@ input:not([type='radio']) {
     text-align: center;
     list-style: none;
     cursor: pointer;
+
+    &.is-empty {
+      color: rgba($dark-green, 0.3);
+    }
 
     &::-webkit-details-marker {
       display: none;

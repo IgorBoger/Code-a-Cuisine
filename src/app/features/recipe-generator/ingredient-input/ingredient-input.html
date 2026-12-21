@@ -1,19 +1,34 @@
-<form class="ingredient-form" aria-label="Add an ingredient">
-  <div class="ingredient-field">
+<form
+  class="ingredient-form"
+  aria-label="Add an ingredient"
+  (document:click)="closeOutside($event, ingredientField, unit)"
+  (document:keydown.escape)="closeMenus(unit)"
+>
+  <div #ingredientField class="ingredient-field">
     <label for="ingredient">Ingredient</label>
     <input
+      #ingredientInput
       id="ingredient"
       name="ingredient"
       type="text"
       autocomplete="off"
       [formControl]="ingredientControl"
+      (input)="showSuggestions = true"
     />
 
     @let suggestions = filteredIngredients;
-    @if (suggestions.length > 0) {
+    @if (showSuggestions && suggestions.length > 0) {
       <ul class="ingredient-preview">
         @for (ingredient of suggestions; track ingredient) {
-          <li class="ingredient-preview-item">{{ ingredient }}</li>
+          <li>
+            <button
+              type="button"
+              class="ingredient-preview-item"
+              (click)="selectIngredient(ingredient); ingredientInput.focus()"
+            >
+              {{ ingredient }}
+            </button>
+          </li>
         }
       </ul>
     }
@@ -28,10 +43,10 @@
         type="number"
         step="any"
         placeholder="100"
-        [class.has-ingredient]="ingredientControl.value.trim().length > 0"
+        [formControl]="amountControl"
       />
-      <details class="unit">
-        <summary class="unit-trigger">
+      <details #unit class="unit">
+        <summary #unitTrigger class="unit-trigger" [class.is-empty]="amountControl.value === null">
           <span class="unit-piece">piece</span>
           <span class="unit-ml">ml</span>
           <span class="unit-gram">gram</span>
@@ -44,21 +59,28 @@
           />
         </summary>
         <div class="unit-menu" role="radiogroup" aria-label="Unit">
-          <label class="unit-item">
-            <input type="radio" name="unit" value="piece" />
-            piece
-          </label>
-          <label class="unit-item">
-            <input type="radio" name="unit" value="ml" />
-            ml
-          </label>
-          <label class="unit-item">
-            <input type="radio" name="unit" value="gram" checked />
-            gram
-          </label>
+          @for (name of ['piece', 'ml', 'gram']; track name) {
+            <label class="unit-item">
+              <input
+                type="radio"
+                name="unit"
+                [value]="name"
+                [attr.value]="name"
+                [formControl]="unitControl"
+                (click)="unit.open = false; unitTrigger.focus()"
+              />
+              {{ name }}
+            </label>
+          }
         </div>
       </details>
-      <button class="add-ingredient" type="submit" aria-label="Add ingredient" disabled>
+      <button
+        class="add-ingredient"
+        type="button"
+        aria-label="Add ingredient"
+        [disabled]="!canAddIngredient"
+        (click)="addIngredient(ingredientControl.value)"
+      >
         <img
           class="add-ingredient-icon"
           src="assets/icons/add-ingredient.png"
