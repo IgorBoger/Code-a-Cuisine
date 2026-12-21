@@ -1,10 +1,10 @@
-$green: rgb(30, 85, 21);
-$dark-green: rgb(16, 49, 11);
+$green: rgba(30, 85, 21, 1);
+$dark-green: rgba(16, 49, 11, 1);
 $card: rgba(57, 96, 57, 0.3);
 
 :host {
   display: block;
-  background-color: white;
+  background-color: rgba(255, 255, 255, 1);
   color: $dark-green;
   font-family: 'Quicksand', sans-serif;
   font-weight: 500;
@@ -13,45 +13,47 @@ $card: rgba(57, 96, 57, 0.3);
 
 .recipe-generator {
   min-height: 100svh;
-  padding: 40px min(4.72vw, 68px) 64px;
+  padding: min(4svh, 40px) min(4.5vw, 64px) 64px;
 }
 
 .brand {
   display: flex;
   align-items: center;
+  width: fit-content;
   gap: 4px;
   color: $green;
   font-size: 26px;
   font-weight: 700;
   line-height: 0.9;
-}
 
-.brand::before {
-  content: '';
-  width: 51px;
-  height: 48px;
-  background-color: currentColor;
-  mask: url('/assets/logos/code-a-cuisine-mark-green.png') center / contain no-repeat;
+  &::before {
+    content: '';
+    width: 51px;
+    height: 48px;
+    background-color: currentColor;
+    mask: url('/assets/logos/code-a-cuisine-mark.png') center / contain no-repeat;
+  }
 }
 
 .intro {
   margin-block: 64px 66px;
   text-align: center;
-}
 
-.intro h2 {
-  margin: 0;
-  color: $green;
-  font-size: 54px;
-  font-weight: 600;
-  line-height: 65px;
-}
+  h2 {
+    margin: 0;
+    color: $dark-green;
+    font-size: 54px;
+    font-weight: 600;
+    line-height: 65px;
+    letter-spacing: 0;
+  }
 
-.intro h5 {
-  margin: 28px 0 0;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1;
+  h5 {
+    margin: 28px 0 0;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+  }
 }
 
 .ingredients {

@@ -1,5 +1,6 @@
-$cream: rgb(250, 240, 230);
-$dark-green: rgb(16, 49, 11);
+$cream: rgba(250, 240, 230, 1);
+$dark-green: rgba(16, 49, 11, 1);
+$serving-field-width: 72px;
 
 .ingredient-form {
   box-sizing: border-box;
@@ -10,7 +11,26 @@ $dark-green: rgb(16, 49, 11);
   padding: 24px 32px;
 }
 
-label {
+.ingredient-preview-item,
+.unit-item {
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba($cream, 0.6);
+  }
+}
+
+.ingredient-preview {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  list-style: none;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+label[for] {
   display: block;
   margin: 0 0 16px;
   font-size: 20px;
@@ -21,91 +41,143 @@ label {
 .serving-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-input,
-select {
+input:not([type='radio']),
+.unit-trigger {
   box-sizing: border-box;
   height: 36px;
   border: 0;
-  border-radius: 18px;
+  border-radius: 20px;
   background-color: rgba($cream, 0.8);
   color: inherit;
   font: inherit;
 }
 
-input {
+input:not([type='radio']) {
   width: 100%;
-  padding-inline: 12px;
+  padding: 8px 12px;
   font-size: 16px;
-}
+  line-height: 20px;
 
-input:focus,
-select {
-  background-color: $cream;
-}
+  &:focus,
+  &.has-ingredient {
+    outline: none;
+    background-color: $cream;
+  }
 
-input[type='number'] {
-  width: 62px;
-  padding: 0;
-  font-size: 18px;
-  text-align: center;
-  appearance: textfield;
-}
+  &[type='number'] {
+    width: $serving-field-width;
+    padding: 3px 15px;
+    font-size: 18px;
+    text-align: center;
+    appearance: textfield;
+  }
 
-input::-webkit-inner-spin-button,
-input::-webkit-outer-spin-button {
-  appearance: none;
-}
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+  }
 
-input::placeholder {
-  color: rgba($dark-green, 0.3);
+  &::placeholder {
+    color: rgba($dark-green, 0.3);
+  }
+
+  &.has-ingredient::placeholder {
+    color: $dark-green;
+    opacity: 1;
+  }
 }
 
 .unit {
   position: relative;
-}
+  width: $serving-field-width;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 10px;
+  color: $dark-green;
 
-select {
-  width: 72px;
-  padding-inline: 8px 20px;
-  font-size: 16px;
-  appearance: none;
-  cursor: pointer;
-}
+  &-trigger {
+    display: grid;
+    grid-template-columns: 1fr 10px;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    background-color: $cream;
+    text-align: center;
+    list-style: none;
+    cursor: pointer;
 
-.unit::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  translate: 0 -50%;
-  border-inline: 5px solid transparent;
-  border-top: 6px solid currentColor;
-  pointer-events: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    span {
+      display: none;
+    }
+  }
+
+  @each $unit in piece, ml, gram {
+    &:has(input[value='#{$unit}']:checked) .unit-#{$unit} {
+      display: block;
+    }
+  }
+
+  &[open] &-arrow {
+    transform: rotate(180deg);
+  }
+
+  &-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 8px;
+  }
+
+  &-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-align: left;
+
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
 }
 
 .add-ingredient {
+  box-sizing: border-box;
   display: grid;
   place-items: center;
+  gap: 10px;
   width: 30px;
   height: 30px;
-  padding: 0;
+  padding: 2px;
   border: 0;
-  border-radius: 4px;
-  background-color: transparent;
-}
-
-.add-ingredient:enabled {
+  border-radius: 5px;
+  background-color: rgba(0, 0, 0, 0);
   cursor: pointer;
+
+  &:hover {
+    background-color: $cream;
+  }
 }
 
-.add-ingredient:enabled:hover {
-  background-color: $cream;
-}
-
-:is(input, select, button):focus-visible {
+button:focus-visible,
+.unit-trigger:focus-visible,
+.unit-item:has(input:focus-visible) {
   outline: 2px solid $dark-green;
   outline-offset: 3px;
 }

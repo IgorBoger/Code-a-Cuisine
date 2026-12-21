@@ -1,22 +1,71 @@
 <form class="ingredient-form" aria-label="Add an ingredient">
   <div class="ingredient-field">
     <label for="ingredient">Ingredient</label>
-    <input id="ingredient" name="ingredient" type="text" autocomplete="off" />
+    <input
+      id="ingredient"
+      name="ingredient"
+      type="text"
+      autocomplete="off"
+      [formControl]="ingredientControl"
+    />
+
+    @let suggestions = filteredIngredients;
+    @if (suggestions.length > 0) {
+      <ul class="ingredient-preview">
+        @for (ingredient of suggestions; track ingredient) {
+          <li class="ingredient-preview-item">{{ ingredient }}</li>
+        }
+      </ul>
+    }
   </div>
 
   <div class="serving-size">
     <label for="amount">Serving size</label>
     <div class="serving-controls">
-      <input id="amount" name="amount" type="number" step="any" placeholder="100" />
-      <div class="unit">
-        <select name="unit" aria-label="Unit">
-          <option value="gram" selected>gram</option>
-          <option value="piece">piece</option>
-          <option value="ml">ml</option>
-        </select>
-      </div>
+      <input
+        id="amount"
+        name="amount"
+        type="number"
+        step="any"
+        placeholder="100"
+        [class.has-ingredient]="ingredientControl.value.trim().length > 0"
+      />
+      <details class="unit">
+        <summary class="unit-trigger">
+          <span class="unit-piece">piece</span>
+          <span class="unit-ml">ml</span>
+          <span class="unit-gram">gram</span>
+          <img
+            class="unit-arrow"
+            src="assets/icons/arrow-drop-down.png"
+            width="10"
+            height="5"
+            alt=""
+          />
+        </summary>
+        <div class="unit-menu" role="radiogroup" aria-label="Unit">
+          <label class="unit-item">
+            <input type="radio" name="unit" value="piece" />
+            piece
+          </label>
+          <label class="unit-item">
+            <input type="radio" name="unit" value="ml" />
+            ml
+          </label>
+          <label class="unit-item">
+            <input type="radio" name="unit" value="gram" checked />
+            gram
+          </label>
+        </div>
+      </details>
       <button class="add-ingredient" type="submit" aria-label="Add ingredient" disabled>
-        <img src="assets/icons/add-ingredient.png" width="18" height="18" alt="" />
+        <img
+          class="add-ingredient-icon"
+          src="assets/icons/add-ingredient.png"
+          width="18"
+          height="18"
+          alt=""
+        />
       </button>
     </div>
   </div>
