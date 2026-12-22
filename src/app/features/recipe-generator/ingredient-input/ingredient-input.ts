@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import type { Ingredient } from '../../../core/models/ingredient';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -10,7 +11,9 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 export class IngredientInput {
   readonly ingredientControl = new FormControl('', { nonNullable: true });
   readonly amountControl = new FormControl<number | null>(null);
-  readonly unitControl = new FormControl('gram', { nonNullable: true });
+  readonly unitControl = new FormControl<Ingredient['unit']>('gram', { nonNullable: true });
+
+  readonly ingredientAdded = output<Ingredient>();
 
   showSuggestions = false;
 
@@ -100,14 +103,31 @@ export class IngredientInput {
   }
 
   /**
-   * Logs the ingredient name while the list integration is pending.
-   * @param {string} ingredient - Name entered in the form.
-   * @returns {void} Writes the name to the console.
+   * Sends a valid ingredient to the recipe generator.
+   * @returns {void} Emits the current values before clearing the form.
    */
-  addIngredient(ingredient: string): void {
-    // Implement the logic to add the ingredient to the recipe
-    console.log(`Adding ingredient: ${ingredient}`);
-    console.log(`Amount: ${this.amountControl.value}`);
-    console.log(`Unit: ${this.unitControl.value}`);
+  addIngredient(): void {
+    const amount = this.amountControl.value;
+    if (!this.canAddIngredient || amount === null) {
+      return;
+    }
+
+    const ingredient: Ingredient = {
+      name: this.ingredientControl.value.trim(),
+      amount,
+      unit: this.unitControl.value,
+    };
+    this.ingredientAdded.emit(ingredient);
+    this.resetForm();
+  }
+
+  /**
+   * Restores the initial field values after adding an ingredient.
+   * @returns {void} Clears the name and amount and selects grams.
+   */
+  private resetForm(): void {
+    this.ingredientControl.setValue('');
+    this.amountControl.setValue(null);
+    this.unitControl.setValue('gram');
   }
 }

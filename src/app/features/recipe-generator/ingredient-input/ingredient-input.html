@@ -3,6 +3,7 @@
   aria-label="Add an ingredient"
   (document:click)="closeOutside($event, ingredientField, unit)"
   (document:keydown.escape)="closeMenus(unit)"
+  (submit)="$event.preventDefault(); addIngredient()"
 >
   <div #ingredientField class="ingredient-field">
     <label for="ingredient">Ingredient</label>
@@ -76,10 +77,9 @@
       </details>
       <button
         class="add-ingredient"
-        type="button"
+        type="submit"
         aria-label="Add ingredient"
         [disabled]="!canAddIngredient"
-        (click)="addIngredient(ingredientControl.value)"
       >
         <img
           class="add-ingredient-icon"

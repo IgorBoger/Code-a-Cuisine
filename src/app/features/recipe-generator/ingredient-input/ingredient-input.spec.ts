@@ -1,7 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { IngredientInput } from './ingredient-input';
 
-/** Checks the empty ingredient form before a quantity or ingredient is entered. */
+/**
+ * Checks the initial state of the ingredient form.
+ * @returns {void} Verifies the empty fields, default unit and disabled add button.
+ */
 it('starts with empty fields, grams selected and the add button disabled', () => {
   const fixture = TestBed.createComponent(IngredientInput);
   fixture.detectChanges();
@@ -79,4 +82,20 @@ it('closes the unit menu on an outside click', () => {
   unit.open = true;
   document.body.click();
   expect(unit.open).toBe(false);
+});
+
+/**
+ * Checks that adding an ingredient prepares the form for a new entry.
+ * @returns {void} Verifies the initial field values and disabled add action.
+ */
+it('clears the name and amount and restores grams after adding milk', () => {
+  const form = TestBed.createComponent(IngredientInput).componentInstance;
+  form.selectIngredient('Milk');
+  form.amountControl.setValue(200);
+  form.unitControl.setValue('ml');
+  form.addIngredient();
+  expect(form.ingredientControl.value).toBe('');
+  expect(form.amountControl.value).toBeNull();
+  expect(form.unitControl.value).toBe('gram');
+  expect(form.canAddIngredient).toBe(false);
 });

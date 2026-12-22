@@ -120,6 +120,12 @@ input:not([type='radio']) {
       color: rgba($dark-green, 0.3);
     }
 
+    &:focus-visible {
+      outline: none;
+      background-color: rgba($cream, 0.6);
+      font-weight: 700;
+    }
+
     &::-webkit-details-marker {
       display: none;
     }
@@ -155,6 +161,10 @@ input:not([type='radio']) {
     align-items: center;
     text-align: left;
 
+    &:has(input:focus-visible) {
+      background-color: rgba($cream, 0.6);
+    }
+
     input {
       position: absolute;
       inset: 0;
@@ -185,9 +195,7 @@ input:not([type='radio']) {
   }
 }
 
-button:focus-visible,
-.unit-trigger:focus-visible,
-.unit-item:has(input:focus-visible) {
+button:focus-visible {
   outline: 2px solid $dark-green;
   outline-offset: 3px;
 }
