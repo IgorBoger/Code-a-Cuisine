@@ -9,8 +9,8 @@
   </header>
 
   <div class="ingredients">
-    <app-ingredient-input></app-ingredient-input>
+    <app-ingredient-input (ingredientAdded)="addIngredient($event)"></app-ingredient-input>
 
-    <app-ingredient-list></app-ingredient-list>
+    <app-ingredient-list [ingredients]="ingredients"></app-ingredient-list>
   </div>
 </main>

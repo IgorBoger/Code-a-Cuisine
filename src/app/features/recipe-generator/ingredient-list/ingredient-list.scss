@@ -11,7 +11,76 @@ h3 {
   line-height: 20px;
 }
 
-ul {
+ol {
   margin: 0;
-  padding-inline-start: 20px;
+  padding: 0;
+  list-style: none;
+  color: rgba(0, 0, 0, 1);
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.ingredient-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 8px 0 14px;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: rgba(250, 240, 230, 1);
+  }
+}
+
+.ingredient-details {
+  display: grid;
+  grid-template-columns: 5px minmax(3em, max-content) minmax(0, 1fr);
+  column-gap: 7px;
+  min-width: 0;
+
+  &::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    margin-top: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
+  }
+}
+
+.ingredient-name {
+  overflow-wrap: anywhere;
+}
+
+.ingredient-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 2px;
+    background-color: rgba(0, 0, 0, 0);
+    cursor: pointer;
+  }
+
+  .edit {
+    padding: 2px;
+
+    &:hover {
+      background-color: rgba(75, 75, 75, 0.4);
+    }
+  }
+
+  .delete {
+    padding: 2px 3px;
+
+    &:hover {
+      background-color: rgba(57, 96, 57, 0.4);
+    }
+  }
 }
