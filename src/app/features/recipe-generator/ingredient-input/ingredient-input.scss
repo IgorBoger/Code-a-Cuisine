@@ -6,9 +6,36 @@ $serving-field-width: 72px;
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px;
+  column-gap: 32px;
+  align-content: start;
   min-height: 176px;
   padding: 24px 32px;
+}
+
+.ingredient-status {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.ingredient-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: $dark-green;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+.ingredient-form:has(.unit[open]) .ingredient-status {
+  grid-column: 1;
 }
 
 .ingredient-preview-item,

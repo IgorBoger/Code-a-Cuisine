@@ -88,12 +88,12 @@ it('closes the unit menu on an outside click', () => {
  * Checks that adding an ingredient prepares the form for a new entry.
  * @returns {void} Verifies the initial field values and disabled add action.
  */
-it('clears the name and amount and restores grams after adding milk', () => {
+it('clears the name and amount and restores grams when reset', () => {
   const form = TestBed.createComponent(IngredientInput).componentInstance;
   form.selectIngredient('Milk');
   form.amountControl.setValue(200);
   form.unitControl.setValue('ml');
-  form.addIngredient();
+  form.resetForm();
   expect(form.ingredientControl.value).toBe('');
   expect(form.amountControl.value).toBeNull();
   expect(form.unitControl.value).toBe('gram');

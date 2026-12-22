@@ -1,4 +1,4 @@
-import { Component, output } from '@angular/core';
+import { Component, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import type { Ingredient } from '../../../core/models/ingredient';
 
@@ -15,6 +15,8 @@ export class IngredientInput {
 
   readonly ingredientAdded = output<Ingredient>();
 
+  readonly duplicateName = signal('');
+  private noticeTimer?: ReturnType<typeof setTimeout>;
   showSuggestions = false;
 
   readonly ingredientNames: string[] = [
@@ -104,7 +106,7 @@ export class IngredientInput {
 
   /**
    * Sends a valid ingredient to the recipe generator.
-   * @returns {void} Emits the current values before clearing the form.
+   * @returns {void} Emits the current values for the generator to check.
    */
   addIngredient(): void {
     const amount = this.amountControl.value;
@@ -118,14 +120,26 @@ export class IngredientInput {
       unit: this.unitControl.value,
     };
     this.ingredientAdded.emit(ingredient);
-    this.resetForm();
+  }
+
+  /**
+   * Displays the matching list entry for three seconds after the latest attempt.
+   * @param {string} name - Original spelling of the existing ingredient.
+   * @returns {void} Preserves all form values.
+   */
+  showDuplicate(name: string): void {
+    clearTimeout(this.noticeTimer);
+    this.duplicateName.set(name);
+    this.noticeTimer = setTimeout(this.duplicateName.set, 3000, '');
   }
 
   /**
    * Restores the initial field values after adding an ingredient.
    * @returns {void} Clears the name and amount and selects grams.
    */
-  private resetForm(): void {
+  resetForm(): void {
+    this.duplicateName.set('');
+    this.showSuggestions = false;
     this.ingredientControl.setValue('');
     this.amountControl.setValue(null);
     this.unitControl.setValue('gram');

@@ -66,6 +66,8 @@ $card: rgba(57, 96, 57, 0.3);
 
 app-ingredient-input,
 app-ingredient-list {
+  display: block;
+  min-width: 0;
   border-radius: 20px;
   background-color: $card;
 }

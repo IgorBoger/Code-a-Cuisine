@@ -34,3 +34,22 @@ it('receives complete ingredients from the input, newest first', () => {
   form.addIngredient();
   expect(fixture.componentInstance.ingredients).toEqual([milk, pasta]);
 });
+
+/**
+ * Checks that an attempted duplicate keeps its input and the original list entry.
+ * @returns {void} Verifies case-insensitive matching and the feedback text.
+ */
+it('preserves both the original row and the attempted quantity on duplicates', () => {
+  const fixture = TestBed.createComponent(GenerateRecipe);
+  fixture.detectChanges();
+  const child = fixture.debugElement.query(By.directive(IngredientInput));
+  const form = child.injector.get(IngredientInput);
+  fixture.componentInstance.addIngredient({ ...pasta, unit: 'gram' });
+  form.selectIngredient(' pasta ');
+  form.amountControl.setValue(200);
+  form.addIngredient();
+  fixture.detectChanges();
+  expect(fixture.componentInstance.ingredients).toEqual([pasta]);
+  expect(form.amountControl.value).toBe(200);
+  expect(child.nativeElement.querySelector('[role="status"]').textContent).toContain('Pasta');
+});
