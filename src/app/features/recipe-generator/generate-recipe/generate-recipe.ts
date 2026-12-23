@@ -30,6 +30,21 @@ export class GenerateRecipe {
   }
 
   /**
+   * Removes the selected ingredient by name while preserving the order of the other rows.
+   * @param {Ingredient} ingredient - Entry selected in the ingredient list.
+   * @returns {void} Leaves the list unchanged if the entry is already absent.
+   */
+  removeIngredient(ingredient: Ingredient): void {
+    const index = this.findIngredientIndex(ingredient.name);
+    if (index !== -1) {
+      this.ingredients = [
+        ...this.ingredients.slice(0, index),
+        ...this.ingredients.slice(index + 1),
+      ];
+    }
+  }
+
+  /**
    * Looks up a trimmed ingredient name regardless of case, quantity or unit.
    * @param {string} name - Ingredient name from the form.
    * @returns {number} The matching index or -1 for a new ingredient.

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import type { Ingredient } from '../../../core/models/ingredient';
 
 @Component({
@@ -9,6 +9,7 @@ import type { Ingredient } from '../../../core/models/ingredient';
 })
 export class IngredientList {
   readonly ingredients = input<Ingredient[]>([]);
+  readonly ingredientRemoved = output<Ingredient>();
 
   /**
    * Converts a measurement unit into its display abbreviation.

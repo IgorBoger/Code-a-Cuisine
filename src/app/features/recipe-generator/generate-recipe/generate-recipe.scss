@@ -61,7 +61,38 @@ $card: rgba(57, 96, 57, 0.3);
   grid-template-columns: minmax(0, 576px) minmax(0, 480px);
   justify-content: center;
   align-items: start;
-  gap: 32px;
+  gap: 56px 32px;
+}
+
+.next-step {
+  grid-column: 2;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 200px;
+  padding: 16px 26px;
+  border: 0;
+  border-radius: 0;
+  background-color: rgba(75, 96, 75, 1);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-align: center;
+  color: rgba(250, 240, 230, 1);
+  cursor: pointer;
+
+  &:hover {
+    background-color: rgba(5, 94, 5, 1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $dark-green;
+    outline-offset: 3px;
+  }
 }
 
 app-ingredient-input,

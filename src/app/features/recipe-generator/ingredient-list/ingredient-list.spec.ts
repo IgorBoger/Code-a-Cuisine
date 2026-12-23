@@ -39,17 +39,17 @@ it('updates from one to three ingredients and omits the piece suffix', () => {
 
 /**
  * Checks that each ingredient has its own labelled edit and delete controls.
- * @returns {void} Verifies the action names and their initial disabled state.
+ * @returns {void} Verifies that only deletion is enabled for each row.
  */
-it('provides two inactive actions per ingredient', () => {
+it('enables deletion and keeps editing disabled for each ingredient', () => {
   const fixture = TestBed.createComponent(IngredientList);
   fixture.componentRef.setInput('ingredients', [pasta, egg]);
   fixture.detectChanges();
   const host: HTMLElement = fixture.nativeElement;
-  const actions = host.querySelectorAll('li button:disabled');
-  expect(actions).toHaveLength(4);
-  expect(actions[0].getAttribute('aria-label')).toBe('Edit Pasta');
-  expect(actions[1].getAttribute('aria-label')).toBe('Delete Pasta');
-  expect(actions[2].getAttribute('aria-label')).toBe('Edit Egg');
-  expect(actions[3].getAttribute('aria-label')).toBe('Delete Egg');
+  const edits = host.querySelectorAll('button.edit:disabled');
+  const deletes = host.querySelectorAll('button.delete:enabled');
+  expect(edits[0].getAttribute('aria-label')).toBe('Edit Pasta');
+  expect(deletes[0].getAttribute('aria-label')).toBe('Delete Pasta');
+  expect(edits[1].getAttribute('aria-label')).toBe('Edit Egg');
+  expect(deletes[1].getAttribute('aria-label')).toBe('Delete Egg');
 });

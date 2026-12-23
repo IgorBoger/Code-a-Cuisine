@@ -13,8 +13,8 @@ it('creates the recipe generator', async () => {
   expect(fixture.componentInstance).toBeInstanceOf(GenerateRecipe);
 });
 
-const pasta = { name: 'Pasta', amount: 100, unit: 'gram' };
-const milk = { name: 'Milk', amount: 100, unit: 'ml' };
+const pasta = { name: 'Pasta', amount: 100, unit: 'gram' } as const;
+const milk = { name: 'Milk', amount: 100, unit: 'ml' } as const;
 
 /**
  * Checks that each form submission reaches the generator exactly once.
@@ -44,7 +44,7 @@ it('preserves both the original row and the attempted quantity on duplicates', (
   fixture.detectChanges();
   const child = fixture.debugElement.query(By.directive(IngredientInput));
   const form = child.injector.get(IngredientInput);
-  fixture.componentInstance.addIngredient({ ...pasta, unit: 'gram' });
+  fixture.componentInstance.addIngredient(pasta);
   form.selectIngredient(' pasta ');
   form.amountControl.setValue(200);
   form.addIngredient();
@@ -52,4 +52,23 @@ it('preserves both the original row and the attempted quantity on duplicates', (
   expect(fixture.componentInstance.ingredients).toEqual([pasta]);
   expect(form.amountControl.value).toBe(200);
   expect(child.nativeElement.querySelector('[role="status"]').textContent).toContain('Pasta');
+});
+
+/**
+ * Checks the list output and next step visibility through actual delete clicks.
+ * @returns {void} Verifies that only removing the final row hides the next step.
+ */
+it('keeps the next step visible until the last ingredient is removed', () => {
+  const fixture = TestBed.createComponent(GenerateRecipe);
+  const host: HTMLElement = fixture.nativeElement;
+  fixture.componentInstance.ingredients = [pasta, milk];
+  fixture.detectChanges();
+  host.querySelector<HTMLButtonElement>('[aria-label="Delete Milk"]')?.click();
+  fixture.detectChanges();
+  expect(fixture.componentInstance.ingredients).toEqual([pasta]);
+  expect(host.querySelector('.next-step')).not.toBeNull();
+  host.querySelector<HTMLButtonElement>('[aria-label="Delete Pasta"]')?.click();
+  fixture.detectChanges();
+  expect(fixture.componentInstance.ingredients).toHaveLength(0);
+  expect(host.querySelector('.next-step')).toBeNull();
 });

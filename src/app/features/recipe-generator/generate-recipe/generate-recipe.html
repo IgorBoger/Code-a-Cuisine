@@ -11,6 +11,13 @@
   <div class="ingredients">
     <app-ingredient-input (ingredientAdded)="addIngredient($event)"></app-ingredient-input>
 
-    <app-ingredient-list [ingredients]="ingredients"></app-ingredient-list>
+    <app-ingredient-list
+      [ingredients]="ingredients"
+      (ingredientRemoved)="removeIngredient($event)"
+    ></app-ingredient-list>
+
+    @if (ingredients.length > 0) {
+      <button class="next-step" type="button" disabled>Next step</button>
+    }
   </div>
 </main>

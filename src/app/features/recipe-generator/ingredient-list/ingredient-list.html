@@ -7,16 +7,18 @@
           <span class="ingredient-amount"
             >{{ item.amount }}{{ getUnitAbbreviation(item.unit) }}</span
           >
-          @if (item.name === item.name) {
-            &ngsp;<span class="ingredient-name">{{ item.name }}</span>
-          }
-          <!-- &ngsp;<span class="ingredient-name">{{ item.name }}</span> -->
+          &ngsp;<span class="ingredient-name">{{ item.name }}</span>
         </span>
         <div class="ingredient-actions">
           <button type="button" class="edit" [attr.aria-label]="'Edit ' + item.name" disabled>
             <img src="assets/icons/edit-ingredient.png" width="13" height="14" alt="" />
           </button>
-          <button type="button" class="delete" [attr.aria-label]="'Delete ' + item.name" disabled>
+          <button
+            type="button"
+            class="delete"
+            [attr.aria-label]="'Delete ' + item.name"
+            (click)="ingredientRemoved.emit(item)"
+          >
             <img src="assets/icons/delete-ingredient.png" width="13" height="15" alt="" />
           </button>
         </div>
