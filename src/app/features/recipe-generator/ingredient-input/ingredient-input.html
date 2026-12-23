@@ -1,6 +1,7 @@
 <form
   class="ingredient-form"
   aria-label="Add an ingredient"
+  novalidate
   (document:click)="closeOutside($event, ingredientField, unit)"
   (document:keydown.escape)="closeMenus(unit)"
   (submit)="$event.preventDefault(); addIngredient()"
@@ -13,6 +14,7 @@
       name="ingredient"
       type="text"
       autocomplete="off"
+      aria-describedby="ingredient-status"
       [formControl]="ingredientControl"
       (input)="showSuggestions = true; duplicateName.set('')"
     />
@@ -44,6 +46,7 @@
         type="number"
         step="any"
         placeholder="100"
+        aria-describedby="ingredient-status"
         [formControl]="amountControl"
       />
       <details #unit class="unit">
@@ -75,12 +78,7 @@
           }
         </div>
       </details>
-      <button
-        class="add-ingredient"
-        type="submit"
-        aria-label="Add ingredient"
-        [disabled]="!canAddIngredient"
-      >
+      <button class="add-ingredient" type="submit" aria-label="Add ingredient">
         <img
           class="add-ingredient-icon"
           src="assets/icons/add-ingredient.png"
@@ -91,15 +89,20 @@
       </button>
     </div>
   </div>
-  <div class="ingredient-status" role="status" aria-atomic="true">
-    @if (duplicateName(); as name) {
+  @let message = validationMessage();
+  <div id="ingredient-status" class="ingredient-status" role="status" aria-atomic="true">
+    @if (message || duplicateName()) {
       <p class="ingredient-notice">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
           <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
           <circle cx="8" cy="5" r="1" fill="currentColor" />
           <path d="M8 8v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
         </svg>
-        <span>{{ name }} is already on your list.</span>
+        @if (message) {
+          <span>{{ message }}</span>
+        } @else {
+          <span>{{ duplicateName() }} is already on your list.</span>
+        }
       </p>
     }
   </div>

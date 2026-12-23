@@ -3,16 +3,21 @@ import { IngredientInput } from './ingredient-input';
 
 /**
  * Checks the initial state of the ingredient form.
- * @returns {void} Verifies the empty fields, default unit and disabled add button.
+ * @returns {void} Verifies the empty fields, default unit and feedback on submission.
  */
-it('starts with empty fields, grams selected and the add button disabled', () => {
+it('prompts for both fields only after submitting the empty form', () => {
   const fixture = TestBed.createComponent(IngredientInput);
   fixture.detectChanges();
   const host: HTMLElement = fixture.nativeElement;
   expect(host.querySelector<HTMLInputElement>('#ingredient')?.value).toBe('');
   expect(host.querySelector<HTMLInputElement>('#amount')?.value).toBe('');
   expect(host.querySelector<HTMLInputElement>('input[name="unit"]:checked')?.value).toBe('gram');
-  expect(host.querySelector<HTMLButtonElement>('.add-ingredient')?.disabled).toBe(true);
+  expect(host.querySelector('.ingredient-notice')).toBeNull();
+  host.querySelector<HTMLButtonElement>('.add-ingredient')?.click();
+  fixture.detectChanges();
+  expect(host.querySelector('.ingredient-notice')?.textContent).toContain(
+    'Please enter an ingredient and a serving size.',
+  );
 });
 
 /**
@@ -53,21 +58,21 @@ it('fills the ingredient field and hides suggestions on selection', () => {
 
 /**
  * Confirms that the placeholder does not supply an amount after selection.
- * @returns {void} Checks the form value and the add button.
+ * @returns {void} Checks that entering a positive amount clears feedback on resubmission.
  */
 it('keeps the amount empty until the user enters a quantity', () => {
   const fixture = TestBed.createComponent(IngredientInput);
   fixture.componentInstance.selectIngredient('Pasta');
   fixture.detectChanges();
-  const host: HTMLElement = fixture.nativeElement;
-  const button = host.querySelector('.add-ingredient') as HTMLButtonElement;
-  const amount = host.querySelector('#amount') as HTMLInputElement;
+  const button: HTMLButtonElement = fixture.nativeElement.querySelector('.add-ingredient');
+  const amount: HTMLInputElement = fixture.nativeElement.querySelector('#amount');
   expect(amount.value).toBe('');
-  expect(button.disabled).toBe(true);
+  button.click();
+  expect(fixture.componentInstance.validationMessage()).toBe('Please enter a serving size.');
   amount.value = '250';
   amount.dispatchEvent(new Event('input'));
-  fixture.detectChanges();
-  expect(button.disabled).toBe(false);
+  button.click();
+  expect(fixture.componentInstance.validationMessage()).toBe('');
 });
 
 /**
@@ -86,7 +91,7 @@ it('closes the unit menu on an outside click', () => {
 
 /**
  * Checks that adding an ingredient prepares the form for a new entry.
- * @returns {void} Verifies the initial field values and disabled add action.
+ * @returns {void} Verifies the initial field values and rejection of an empty entry.
  */
 it('clears the name and amount and restores grams when reset', () => {
   const form = TestBed.createComponent(IngredientInput).componentInstance;

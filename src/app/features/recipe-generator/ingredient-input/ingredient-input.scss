@@ -21,12 +21,18 @@ $serving-field-width: 72px;
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin: 8px 0 0;
+  margin: 16px 0 0;
   color: $dark-green;
+  font-family: 'Quicksand', sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  overflow-wrap: anywhere;
+  letter-spacing: 0;
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 
   svg {
     flex-shrink: 0;

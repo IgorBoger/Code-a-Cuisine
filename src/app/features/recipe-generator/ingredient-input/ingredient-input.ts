@@ -16,7 +16,10 @@ export class IngredientInput {
   readonly ingredientAdded = output<Ingredient>();
 
   readonly duplicateName = signal('');
+  readonly validationMessage = signal('');
+
   private noticeTimer?: ReturnType<typeof setTimeout>;
+  private validationTimer?: ReturnType<typeof setTimeout>;
   showSuggestions = false;
 
   readonly ingredientNames: string[] = [
@@ -97,7 +100,7 @@ export class IngredientInput {
 
   /**
    * Requires both an ingredient name and a positive amount entered by the user.
-   * @returns {boolean} Whether the add button can be enabled.
+   * @returns {boolean} Whether the current ingredient can be submitted.
    */
   get canAddIngredient(): boolean {
     const amount = this.amountControl.value;
@@ -105,15 +108,13 @@ export class IngredientInput {
   }
 
   /**
-   * Sends a valid ingredient to the recipe generator.
-   * @returns {void} Emits the current values for the generator to check.
+   * Checks the current form values and updates the validation feedback.
+   * @returns {void} Emits an ingredient only for a nonblank name and a positive amount.
    */
   addIngredient(): void {
     const amount = this.amountControl.value;
-    if (!this.canAddIngredient || amount === null) {
-      return;
-    }
-
+    this.showValidationMessage();
+    if (!this.canAddIngredient || amount === null) return;
     const ingredient: Ingredient = {
       name: this.ingredientControl.value.trim(),
       amount,
@@ -143,5 +144,29 @@ export class IngredientInput {
     this.ingredientControl.setValue('');
     this.amountControl.setValue(null);
     this.unitControl.setValue('gram');
+  }
+
+  /**
+   * Checks the ingredient name and serving size for missing or invalid values.
+   * @returns {string} A prompt for the missing or invalid fields, or an empty string.
+   */
+  private getValidationMessage(): string {
+    const name = this.ingredientControl.value.trim();
+    const amount = this.amountControl.value;
+    if (!name && amount === null) return 'Please enter an ingredient and a serving size.';
+    if (!name) return 'Please enter an ingredient.';
+    if (amount === null) return 'Please enter a serving size.';
+    return amount <= 0 ? 'Please enter a quantity greater than zero.' : '';
+  }
+
+  /**
+   * Cancels the previous timer and shows feedback for the latest submission.
+   * @returns {void} Clears feedback immediately for valid input or after three seconds otherwise.
+   */
+  private showValidationMessage(): void {
+    const message = this.getValidationMessage();
+    clearTimeout(this.validationTimer);
+    this.validationMessage.set(message);
+    if (message) this.validationTimer = setTimeout(this.validationMessage.set, 3000, '');
   }
 }
