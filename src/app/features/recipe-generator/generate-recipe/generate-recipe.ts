@@ -1,5 +1,6 @@
-import { Component, viewChild } from '@angular/core';
+import { Component, viewChild, inject } from '@angular/core';
 import type { Ingredient } from '../../../core/models/ingredient';
+import { IngredientStorage } from '../../../core/services/ingredient-storage';
 import { IngredientInput } from '../ingredient-input/ingredient-input';
 import { IngredientList } from '../ingredient-list/ingredient-list';
 
@@ -10,13 +11,15 @@ import { IngredientList } from '../ingredient-list/ingredient-list';
   templateUrl: './generate-recipe.html',
 })
 export class GenerateRecipe {
-  ingredients: Ingredient[] = [];
+  private readonly ingredientStorage = inject(IngredientStorage);
+
+  ingredients: Ingredient[] = this.ingredientStorage.loadIngredients();
   private readonly ingredientInput = viewChild.required(IngredientInput);
 
   /**
-   * Keeps existing quantities intact and places new ingredients first.
+   * Prepends a new ingredient, resets the form and saves the updated draft.
    * @param {Ingredient} ingredient - Validated ingredient from the input form.
-   * @returns {void} Shows a duplicate notice or resets the form after adding a row.
+   * @returns {void} Shows a notice for duplicates without changing the form or stored draft.
    */
   addIngredient(ingredient: Ingredient): void {
     const index = this.findIngredientIndex(ingredient.name);
@@ -24,15 +27,15 @@ export class GenerateRecipe {
       this.ingredientInput().showDuplicate(this.ingredients[index].name);
       return;
     }
-
     this.ingredients = [ingredient, ...this.ingredients];
     this.ingredientInput().resetForm();
+    this.ingredientStorage.saveIngredients(this.ingredients);
   }
 
   /**
-   * Removes the selected ingredient by name while preserving the order of the other rows.
+   * Removes the selected ingredient by name and saves the remaining list in its original order.
    * @param {Ingredient} ingredient - Entry selected in the ingredient list.
-   * @returns {void} Leaves the list unchanged if the entry is already absent.
+   * @returns {void} Skips storage if the name is absent and clears the draft after the last removal.
    */
   removeIngredient(ingredient: Ingredient): void {
     const index = this.findIngredientIndex(ingredient.name);
@@ -41,6 +44,7 @@ export class GenerateRecipe {
         ...this.ingredients.slice(0, index),
         ...this.ingredients.slice(index + 1),
       ];
+      this.ingredientStorage.saveIngredients(this.ingredients);
     }
   }
 

@@ -1,7 +1,22 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { vi } from 'vitest';
+import { IngredientStorage } from '../../../core/services/ingredient-storage';
 import { IngredientInput } from '../ingredient-input/ingredient-input';
 import { GenerateRecipe } from './generate-recipe';
+
+const storageKey = 'code-a-cuisine-ingredients';
+
+/**
+ * Isolates generator tests from previously saved ingredients.
+ * @returns {void} Clears only the ingredient draft in the test environment.
+ */
+function clearDraft(): void {
+  localStorage.removeItem(storageKey);
+}
+
+beforeEach(clearDraft);
+afterEach(clearDraft);
 
 /**
  * Checks that Angular can render the standalone generator page.
@@ -15,6 +30,36 @@ it('creates the recipe generator', async () => {
 
 const pasta = { name: 'Pasta', amount: 100, unit: 'gram' } as const;
 const milk = { name: 'Milk', amount: 100, unit: 'ml' } as const;
+
+/**
+ * Checks that removing an absent ingredient leaves the draft untouched.
+ * @returns {void} Verifies that the generator skips the storage call.
+ */
+it('skips saving when the ingredient is already absent', () => {
+  const fixture = TestBed.createComponent(GenerateRecipe);
+  const save = vi.spyOn(TestBed.inject(IngredientStorage), 'saveIngredients');
+  fixture.componentInstance.removeIngredient(pasta);
+  expect(save).not.toHaveBeenCalled();
+  save.mockRestore();
+});
+
+/**
+ * Recreates the generator between changes to verify persistence.
+ * @returns {void} Checks order, duplicate protection and deletion across page visits.
+ */
+it('restores saved ingredients and persists deletions across visits', () => {
+  const first = TestBed.createComponent(GenerateRecipe);
+  first.detectChanges();
+  first.componentInstance.addIngredient(pasta);
+  first.componentInstance.addIngredient(milk);
+  first.componentInstance.addIngredient({ ...pasta, name: 'PASTA', amount: 200 });
+  first.destroy();
+  const second = TestBed.createComponent(GenerateRecipe);
+  expect(second.componentInstance.ingredients).toEqual([milk, pasta]);
+  second.componentInstance.removeIngredient(milk);
+  second.destroy();
+  expect(TestBed.createComponent(GenerateRecipe).componentInstance.ingredients).toEqual([pasta]);
+});
 
 /**
  * Checks that each form submission reaches the generator exactly once.
@@ -71,4 +116,17 @@ it('keeps the next step visible until the last ingredient is removed', () => {
   fixture.detectChanges();
   expect(fixture.componentInstance.ingredients).toHaveLength(0);
   expect(host.querySelector('.next-step')).toBeNull();
+});
+
+/**
+ * Checks the saved draft after deleting the only ingredient.
+ * @returns {void} Verifies that no empty storage entry remains.
+ */
+it('clears the draft after removing the last ingredient', () => {
+  const fixture = TestBed.createComponent(GenerateRecipe);
+  fixture.detectChanges();
+  fixture.componentInstance.addIngredient(pasta);
+  expect(localStorage.getItem(storageKey)).not.toBeNull();
+  fixture.componentInstance.removeIngredient(pasta);
+  expect(localStorage.getItem(storageKey)).toBeNull();
 });
