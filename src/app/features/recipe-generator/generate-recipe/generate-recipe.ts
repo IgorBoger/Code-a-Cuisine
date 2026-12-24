@@ -1,11 +1,12 @@
 import { Component, viewChild, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import type { Ingredient } from '../../../core/models/ingredient';
 import { IngredientStorage } from '../../../core/services/ingredient-storage';
 import { IngredientInput } from '../ingredient-input/ingredient-input';
 import { IngredientList } from '../ingredient-list/ingredient-list';
 
 @Component({
-  imports: [IngredientInput, IngredientList],
+  imports: [IngredientInput, IngredientList, RouterLink],
   selector: 'app-generate-recipe',
   styleUrls: ['./generate-recipe.scss', './mobile-generate-recipe.scss'],
   templateUrl: './generate-recipe.html',

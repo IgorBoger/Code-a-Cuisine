@@ -17,7 +17,7 @@
       (ingredientEdited)="editIngredient($event)"
     ></app-ingredient-list>
     @if (ingredients.length > 0) {
-      <button class="next-step" type="button" disabled>Next step</button>
+      <button class="next-step" type="button" routerLink="/preferences">Next step</button>
     }
   </div>
 </main>

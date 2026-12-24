@@ -1,8 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { vi } from 'vitest';
+import { routes } from '../../../app.routes';
 import { IngredientStorage } from '../../../core/services/ingredient-storage';
 import { IngredientInput } from '../ingredient-input/ingredient-input';
+import { Preferences } from '../preferences/preferences';
 import { GenerateRecipe } from './generate-recipe';
 
 const storageKey = 'code-a-cuisine-ingredients';
@@ -15,7 +19,14 @@ function clearDraft(): void {
   localStorage.removeItem(storageKey);
 }
 
-beforeEach(clearDraft);
+/**
+ * Provides the application routes for the generator's Next step button.
+ * @returns {void} Starts each test with an empty ingredient draft.
+ */
+beforeEach(() => {
+  TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+  clearDraft();
+});
 afterEach(clearDraft);
 
 /**
@@ -30,6 +41,24 @@ it('creates the recipe generator', async () => {
 
 const pasta = { name: 'Pasta', amount: 100, unit: 'gram' } as const;
 const milk = { name: 'Milk', amount: 100, unit: 'ml' } as const;
+
+/**
+ * Checks that adding an ingredient unlocks navigation to Preferences.
+ * @returns {Promise<void>} Resolves after checking the destination URL and component.
+ */
+it('opens preferences through Next step after adding an ingredient', async () => {
+  const harness = await RouterTestingHarness.create();
+  await harness.navigateByUrl('/generate-recipe', GenerateRecipe);
+  const page = harness.routeNativeElement!;
+  expect(page.querySelector('.next-step')).toBeNull();
+  const form = harness.routeDebugElement!.query(By.directive(IngredientInput));
+  form.injector.get(IngredientInput).ingredientAdded.emit(pasta);
+  harness.detectChanges();
+  page.querySelector<HTMLButtonElement>('.next-step')!.click();
+  await harness.fixture.whenStable();
+  expect(TestBed.inject(Router).url).toBe('/preferences');
+  expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(Preferences);
+});
 
 /**
  * Checks that removing an absent ingredient leaves the draft untouched.
