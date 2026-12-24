@@ -1,0 +1,45 @@
+.counter {
+  font-size: 20px;
+  line-height: 1.2;
+
+  p {
+    margin: 0 0 16px;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    padding: 4px;
+    background-color: rgba(0, 0, 0, 0);
+
+    &:enabled {
+      cursor: pointer;
+
+      &:hover {
+        background-color: rgba(57, 96, 57, 0.2);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgba(16, 49, 11, 1);
+      outline-offset: 2px;
+    }
+  }
+
+  .value {
+    display: inline-block;
+    min-width: 24px;
+    line-height: 20px;
+    background-color: rgba(57, 96, 57, 0.2);
+    text-align: center;
+  }
+}

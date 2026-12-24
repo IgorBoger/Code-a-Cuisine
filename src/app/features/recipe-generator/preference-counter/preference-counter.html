@@ -1,3 +1,15 @@
-<p>{{ label() }}</p>
-
-<p>{{ value() }} {{ value() === 1 ? singular() : plural() }}</p>
+<div class="counter" role="group" [attr.aria-label]="label()">
+  <p>{{ label() }}</p>
+  <div class="controls">
+    <button type="button" disabled [attr.aria-label]="'Decrease ' + plural()">
+      <img src="assets/icons/counter-minus.png" width="20" height="20" alt="" />
+    </button>
+    <span class="quantity"
+      ><span class="value">{{ value() }}</span
+      >&ngsp;{{ value() === 1 ? singular() : plural() }}</span
+    >
+    <button type="button" disabled [attr.aria-label]="'Increase ' + plural()">
+      <img src="assets/icons/counter-plus.png" width="20" height="20" alt="" />
+    </button>
+  </div>
+</div>

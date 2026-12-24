@@ -1,19 +1,32 @@
-<a class="back-link" routerLink="/generate-recipe"> ← Ingredients </a>
+<main class="recipe-generator page-content">
+  <header>
+    <div class="brand">
+      <span>Code à<br />Cuisine</span>
+    </div>
+    <a class="back-link" routerLink="/generate-recipe">
+      <img src="assets/icons/arrow-back.png" width="22" height="15" alt="" />
+      Ingredients
+    </a>
+  </header>
 
-<app-preference-counter
-  label="How many portions you need?"
-  [value]="2"
-  [min]="1"
-  [max]="12"
-  singular="Portion"
-  plural="Portions"
-></app-preference-counter>
+  <h1>Choose your preferences</h1>
+  <div class="counters">
+    <app-preference-counter
+      label="How many portions you need?"
+      [value]="2"
+      [min]="1"
+      [max]="12"
+      singular="Portion"
+      plural="Portions"
+    ></app-preference-counter>
 
-<app-preference-counter
-  label="How many are cooking?"
-  [value]="1"
-  [min]="1"
-  [max]="3"
-  singular="Person"
-  plural="People"
-></app-preference-counter>
+    <app-preference-counter
+      label="How many are cooking?"
+      [value]="1"
+      [min]="1"
+      [max]="3"
+      singular="Person"
+      plural="People"
+    ></app-preference-counter>
+  </div>
+</main>
