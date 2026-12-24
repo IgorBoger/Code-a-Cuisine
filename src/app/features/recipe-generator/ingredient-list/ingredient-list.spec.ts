@@ -39,17 +39,34 @@ it('updates from one to three ingredients and omits the piece suffix', () => {
 
 /**
  * Checks that each ingredient has its own labelled edit and delete controls.
- * @returns {void} Verifies that only deletion is enabled for each row.
+ * @returns {void} Verifies both buttons are available for each row.
  */
-it('enables deletion and keeps editing disabled for each ingredient', () => {
+it('provides edit and delete controls for each ingredient', () => {
   const fixture = TestBed.createComponent(IngredientList);
   fixture.componentRef.setInput('ingredients', [pasta, egg]);
   fixture.detectChanges();
   const host: HTMLElement = fixture.nativeElement;
-  const edits = host.querySelectorAll('button.edit:disabled');
+  const edits = host.querySelectorAll('button.edit:enabled');
   const deletes = host.querySelectorAll('button.delete:enabled');
   expect(edits[0].getAttribute('aria-label')).toBe('Edit Pasta');
   expect(deletes[0].getAttribute('aria-label')).toBe('Delete Pasta');
   expect(edits[1].getAttribute('aria-label')).toBe('Edit Egg');
   expect(deletes[1].getAttribute('aria-label')).toBe('Delete Egg');
+});
+
+/**
+ * Opens a row without mutating its ingredient.
+ * @returns {void} Verifies that only the amount and unit are editable.
+ */
+it('opens an editor with the current amount and unit', () => {
+  const fixture = TestBed.createComponent(IngredientList);
+  fixture.componentRef.setInput('ingredients', [milk]);
+  fixture.detectChanges();
+  const host: HTMLElement = fixture.nativeElement;
+  host.querySelector<HTMLButtonElement>('.edit')?.click();
+  fixture.detectChanges();
+  expect(host.querySelector<HTMLInputElement>('.editor input')?.value).toBe('200');
+  expect(host.querySelector('summary')?.textContent?.trim()).toBe('ml');
+  expect(host.querySelector('.ingredient-name')?.textContent).toBe('Milk');
+  expect(host.querySelector('.confirm')).not.toBeNull();
 });

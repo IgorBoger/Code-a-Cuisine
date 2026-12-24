@@ -1,3 +1,6 @@
+$cream: rgba(250, 240, 230, 1);
+$dark-green: rgba(16, 49, 11, 1);
+
 .ingredient-list {
   box-sizing: border-box;
   min-height: 208px;
@@ -29,8 +32,26 @@ ol {
   padding: 0 8px 0 14px;
   border-radius: 8px;
 
-  &:hover {
-    background-color: rgba(250, 240, 230, 1);
+  &:hover:not(:has(.editor:not([hidden]))) {
+    background-color: $cream;
+  }
+
+  &:has(.editor:not([hidden])) {
+    align-items: flex-start;
+    padding-block: 3px;
+
+    .ingredient-actions {
+      min-height: 36px;
+    }
+
+    .ingredient-name {
+      padding-top: 6px;
+      margin-left: 9px;
+    }
+
+    .ingredient-details::before {
+      margin-top: 16px;
+    }
   }
 }
 
@@ -54,6 +75,116 @@ ol {
   overflow-wrap: anywhere;
 }
 
+.editor:not([hidden]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: $dark-green;
+  outline: none;
+
+  input,
+  summary {
+    box-sizing: border-box;
+    height: 36px;
+    background-color: $cream;
+    border: 0;
+    border-radius: 20px;
+    color: inherit;
+    font: inherit;
+    text-align: center;
+
+    &:focus-visible {
+      outline: none;
+      background-color: rgba($cream, 0.8);
+    }
+  }
+
+  input {
+    width: 61px;
+    padding: 3px;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+    }
+  }
+}
+
+.unit {
+  width: 72px;
+  font-size: 14px;
+  line-height: 10px;
+
+  summary {
+    display: grid;
+    grid-template-columns: 1fr 10px;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] img {
+    transform: rotate(180deg);
+  }
+
+  &-menu {
+    display: grid;
+    gap: 8px;
+    margin-top: 4px;
+    padding-left: 8px;
+
+    button {
+      padding: 4px 8px;
+      border: 0;
+      border-radius: 4px;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      background-color: rgba(0, 0, 0, 0);
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        outline: none;
+        background-color: rgba($cream, 0.6);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editor:not([hidden]) {
+    animation: reveal-fields 180ms ease;
+  }
+
+  @keyframes reveal-fields {
+    from {
+      clip-path: inset(0 65% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  .ingredient-row:has(.editor:not([hidden])) .ingredient-name {
+    animation: move-name 180ms ease;
+  }
+
+  @keyframes move-name {
+    from {
+      transform: translateX(-88px);
+    }
+  }
+}
+
 .ingredient-actions {
   display: flex;
   align-items: center;
@@ -73,6 +204,29 @@ ol {
 
     &:hover {
       background-color: rgba(75, 75, 75, 0.4);
+    }
+  }
+
+  .confirm {
+    padding: 4px 1px;
+    color: $dark-green;
+
+    &::before {
+      content: '';
+      width: 14px;
+      height: 11px;
+      background-color: currentColor;
+      mask: url('/assets/icons/confirm-ingredient.png') center / contain no-repeat;
+    }
+
+    &:hover:not(:disabled) {
+      color: rgba(0, 128, 0, 1);
+      background-color: $cream;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
   }
 

@@ -130,3 +130,66 @@ it('clears the draft after removing the last ingredient', () => {
   fixture.componentInstance.removeIngredient(pasta);
   expect(localStorage.getItem(storageKey)).toBeNull();
 });
+
+/**
+ * Opens a saved row in the generator so keyboard tests use real component bindings.
+ * @returns {ComponentFixture<GenerateRecipe>} Generator with the Pasta editor open.
+ */
+function openEditor() {
+  localStorage.setItem(storageKey, JSON.stringify([milk, pasta]));
+  const fixture = TestBed.createComponent(GenerateRecipe);
+  fixture.detectChanges();
+  const host: HTMLElement = fixture.nativeElement;
+  host.querySelector<HTMLButtonElement>('[aria-label="Edit Pasta"]')?.click();
+  fixture.detectChanges();
+  return fixture;
+}
+
+/**
+ * Checks the focused amount input and the complete save path.
+ * @returns {void} Verifies the saved amount, name and list order.
+ */
+it('focuses the amount and saves on Enter', () => {
+  const fixture = openEditor();
+  const host: HTMLElement = fixture.nativeElement;
+  const amount = host.querySelector<HTMLInputElement>('.editor input')!;
+  expect(document.activeElement).toBe(amount);
+  amount.value = '250';
+  amount.dispatchEvent(new Event('input'));
+  amount.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  fixture.detectChanges();
+  expect(host.querySelector('.confirm')).toBeNull();
+  const saved = TestBed.inject(IngredientStorage).loadIngredients();
+  expect(saved).toEqual([milk, { ...pasta, amount: 250 }]);
+});
+
+/**
+ * Checks cancellation independently of which element has focus.
+ * @returns {void} Verifies that Escape leaves the saved list untouched.
+ */
+it('cancels the editor on Escape outside the row', () => {
+  const fixture = openEditor();
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  fixture.detectChanges();
+  expect(fixture.nativeElement.querySelector('.confirm')).toBeNull();
+  expect(TestBed.inject(IngredientStorage).loadIngredients()).toEqual([milk, pasta]);
+});
+
+/**
+ * Checks the boundary of the active row.
+ * @returns {void} Verifies that only an outside click discards the edited amount.
+ */
+it('keeps edits inside the row and discards them on outside clicks', () => {
+  const fixture = openEditor();
+  const host: HTMLElement = fixture.nativeElement;
+  const amount = host.querySelector<HTMLInputElement>('.editor input')!;
+  amount.value = '300';
+  amount.dispatchEvent(new Event('input'));
+  amount.click();
+  fixture.detectChanges();
+  expect(host.querySelector('.confirm')).not.toBeNull();
+  document.body.click();
+  fixture.detectChanges();
+  expect(host.querySelector('.confirm')).toBeNull();
+  expect(TestBed.inject(IngredientStorage).loadIngredients()).toEqual([milk, pasta]);
+});

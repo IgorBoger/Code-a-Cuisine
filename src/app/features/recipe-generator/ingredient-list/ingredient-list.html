@@ -1,23 +1,75 @@
 <section class="ingredient-list" aria-labelledby="ingredient-list-title">
   <h3 id="ingredient-list-title">List of your Ingredients</h3>
+
   <ol role="list">
-    @for (item of ingredients(); track item) {
-      <li class="ingredient-row">
-        <span class="ingredient-details">
-          <span class="ingredient-amount"
-            >{{ item.amount }}{{ getUnitAbbreviation(item.unit) }}</span
-          >
-          &ngsp;<span class="ingredient-name">{{ item.name }}</span>
-        </span>
+    @for (item of ingredients(); track item.name) {
+      <li #row class="ingredient-row">
+        <div class="ingredient-details">
+          <div class="editor" [hidden]="editingIngredient() !== item">
+            @if (editingIngredient() === item) {
+              <input
+                type="number"
+                step="any"
+                [formControl]="amountControl"
+                [attr.aria-label]="'Amount for ' + item.name"
+                [attr.aria-invalid]="!canSaveIngredient"
+                (keydown.enter)="saveIngredient()"
+              />
+
+              <details #unit class="unit">
+                <summary #trigger [attr.aria-label]="'Unit for ' + item.name">
+                  <span>{{ selectedUnit() }}</span>
+                  <img src="assets/icons/arrow-drop-down.png" width="10" height="5" alt="" />
+                </summary>
+
+                <div class="unit-menu">
+                  @for (option of units; track option) {
+                    <button
+                      type="button"
+                      (click)="selectedUnit.set(option); unit.open = false; trigger.focus()"
+                    >
+                      {{ option }}
+                    </button>
+                  }
+                </div>
+              </details>
+            }
+          </div>
+
+          @if (editingIngredient() !== item) {
+            <span class="ingredient-amount"
+              >{{ item.amount }}{{ getUnitAbbreviation(item.unit) }}&ngsp;</span
+            >
+          }
+
+          <span class="ingredient-name">{{ item.name }}</span>
+        </div>
+
         <div class="ingredient-actions">
-          <button type="button" class="edit" [attr.aria-label]="'Edit ' + item.name" disabled>
-            <img src="assets/icons/edit-ingredient.png" width="13" height="14" alt="" />
-          </button>
+          @if (editingIngredient() !== item) {
+            <button
+              type="button"
+              class="edit"
+              [attr.aria-label]="'Edit ' + item.name"
+              (click)="startEditing(item, row)"
+            >
+              <img src="assets/icons/edit-ingredient.png" width="13" height="14" alt="" />
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="confirm"
+              [attr.aria-label]="'Save ' + item.name"
+              [disabled]="!canSaveIngredient"
+              (click)="saveIngredient()"
+            ></button>
+          }
+
           <button
             type="button"
             class="delete"
             [attr.aria-label]="'Delete ' + item.name"
-            (click)="ingredientRemoved.emit(item)"
+            (click)="cancelEditing(); ingredientRemoved.emit(item)"
           >
             <img src="assets/icons/delete-ingredient.png" width="13" height="15" alt="" />
           </button>

@@ -67,4 +67,24 @@ export class GenerateRecipe {
 
     return this.ingredients.findIndex(matches);
   }
+
+  /**
+   * Updates the amount and unit of an existing ingredient.
+   * @param {Ingredient} ingredient - Ingredient containing the confirmed changes.
+   * @returns {void} Preserves the ingredient name and order and saves the updated list.
+   */
+  editIngredient(ingredient: Ingredient): void {
+    const index = this.findIngredientIndex(ingredient.name);
+    if (index === -1) return;
+
+    const updatedIngredients = [...this.ingredients];
+    updatedIngredients[index] = {
+      ...updatedIngredients[index],
+      amount: ingredient.amount,
+      unit: ingredient.unit,
+    };
+
+    this.ingredients = updatedIngredients;
+    this.ingredientStorage.saveIngredients(this.ingredients);
+  }
 }
