@@ -1,0 +1,34 @@
+@media (width < 1024px) {
+  .ingredient-form {
+    min-height: 0;
+  }
+
+  .unit-menu {
+    gap: 4px;
+  }
+
+  .add-ingredient {
+    width: 36px;
+
+    &-icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .ingredient-form {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 20px;
+  }
+
+  .serving-size {
+    margin-top: 18px;
+  }
+
+  label[for] {
+    margin-bottom: 12px;
+  }
+}

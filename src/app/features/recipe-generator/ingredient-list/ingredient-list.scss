@@ -9,9 +9,9 @@ $dark-green: rgba(16, 49, 11, 1);
 
 h3 {
   margin: 0 0 16px;
-  font-size: 20px;
+  font-size: clamp(18px, 0.78125vw + 12px, 20px);
   font-weight: 500;
-  line-height: 20px;
+  line-height: 1;
 }
 
 ol {
@@ -113,8 +113,8 @@ ol {
 
 .unit {
   width: 72px;
-  font-size: 14px;
-  line-height: 10px;
+  font-size: 16px;
+  line-height: 20px;
 
   summary {
     display: grid;

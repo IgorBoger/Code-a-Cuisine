@@ -5,7 +5,7 @@ import type { Ingredient } from '../../../core/models/ingredient';
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-ingredient-input',
-  styleUrl: './ingredient-input.scss',
+  styleUrls: ['./ingredient-input.scss', './mobile-ingredient-input.scss'],
   templateUrl: './ingredient-input.html',
 })
 export class IngredientInput {

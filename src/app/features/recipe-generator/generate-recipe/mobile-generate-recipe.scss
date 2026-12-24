@@ -1,0 +1,38 @@
+@media (width < 1024px) {
+  .ingredients {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .next-step {
+    align-self: center;
+    min-width: 0;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .recipe-generator {
+    padding: 16px clamp(16px, 5vw, 36px) 40px;
+  }
+
+  .brand {
+    line-height: 0.8;
+  }
+
+  .intro {
+    margin: 52px 6px 40px;
+    text-align: left;
+
+    h5 {
+      margin-top: 24px;
+      font-weight: 600;
+    }
+  }
+
+  .next-step {
+    padding-inline: 16px;
+  }
+}

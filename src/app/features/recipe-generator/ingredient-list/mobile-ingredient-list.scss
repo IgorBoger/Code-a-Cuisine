@@ -1,0 +1,44 @@
+@media (width < 1024px) {
+  .ingredient-actions {
+    gap: 4px;
+
+    button {
+      min-width: 36px;
+      min-height: 36px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .ingredient-list {
+    min-height: 132px;
+    padding: 24px 16px;
+  }
+
+  ol {
+    font-size: 16px;
+  }
+
+  .ingredient-row {
+    padding-inline: 8px 0;
+    gap: 6px;
+    min-height: 40px;
+  }
+
+  .ingredient-details {
+    column-gap: 5px;
+  }
+}
+
+@media (max-width: 440px) {
+  .ingredient-row:has(.editor:not([hidden])) {
+    .ingredient-details {
+      grid-template-columns: 5px minmax(0, 1fr);
+    }
+
+    .ingredient-name {
+      grid-column: 2;
+      margin-left: 0;
+    }
+  }
+}

@@ -9,7 +9,7 @@ import type { Ingredient } from '../../../core/models/ingredient';
     '(document:click)': 'closeOutsideRow($event)',
     '(document:keydown.escape)': 'cancelEditing(true)',
   },
-  styleUrl: './ingredient-list.scss',
+  styleUrls: ['./ingredient-list.scss', './mobile-ingredient-list.scss'],
   templateUrl: './ingredient-list.html',
 })
 export class IngredientList {

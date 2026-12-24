@@ -22,14 +22,14 @@ $card: rgba(57, 96, 57, 0.3);
   width: fit-content;
   gap: 4px;
   color: $green;
-  font-size: 26px;
+  font-size: clamp(20px, 2.34375vw + 2px, 26px);
   font-weight: 700;
   line-height: 0.9;
 
   &::before {
     content: '';
-    width: 51px;
-    height: 48px;
+    width: clamp(33.5px, 6.8359375vw - 19px, 51px);
+    height: clamp(32px, 6.25vw - 16px, 48px);
     background-color: currentColor;
     mask: url('/assets/logos/code-a-cuisine-mark.png') center / contain no-repeat;
   }
@@ -42,15 +42,15 @@ $card: rgba(57, 96, 57, 0.3);
   h2 {
     margin: 0;
     color: $dark-green;
-    font-size: 54px;
+    font-size: clamp(32px, 8.59375vw - 34px, 54px);
     font-weight: 600;
-    line-height: 65px;
+    line-height: clamp(32px, 12.890625vw - 67px, 65px);
     letter-spacing: 0;
   }
 
   h5 {
     margin: 28px 0 0;
-    font-size: 24px;
+    font-size: clamp(18px, 2.34375vw, 24px);
     font-weight: 500;
     line-height: 1;
   }
@@ -78,7 +78,7 @@ $card: rgba(57, 96, 57, 0.3);
   background-color: rgba(75, 96, 75, 1);
   font-family: 'Quicksand', sans-serif;
   font-weight: 600;
-  font-size: 24px;
+  font-size: clamp(16px, 3.125vw - 8px, 24px);
   line-height: 100%;
   letter-spacing: 0;
   text-align: center;
