@@ -1,0 +1,14 @@
+<dialog closedby="any" aria-labelledby="validation-title" aria-describedby="validation-description">
+  <form method="dialog">
+    <button type="submit" aria-label="Close dialog"></button>
+  </form>
+  <h2 id="validation-title"><span>Ups!</span> Not quite enough...</h2>
+  <p id="validation-description">
+    It looks like some ingredient quantities aren&rsquo;t sufficient for your selected servings.
+    Please add or adjust quantities and try again.
+  </p>
+  <a routerLink="/generate-recipe">
+    Go back to ingredients
+    <img src="assets/icons/arrow-right.png" width="26" height="15" alt="" />
+  </a>
+</dialog>
