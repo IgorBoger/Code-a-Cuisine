@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Home } from './features/home/home';
-import { GenerateRecipe } from './features/recipe-generator/generate-recipe/generate-recipe';
-import { Preferences } from './features/recipe-generator/preferences/preferences';
+import { IngredientsPage } from './features/recipe-generator/ingredients/ingredients-page';
+import { PreferencesPage } from './features/recipe-generator/preferences/preferences-page';
 
 export const routes: Routes = [
   {
@@ -10,10 +10,10 @@ export const routes: Routes = [
   },
   {
     path: 'generate-recipe',
-    component: GenerateRecipe,
+    component: IngredientsPage,
   },
   {
     path: 'preferences',
-    component: Preferences,
+    component: PreferencesPage,
   },
 ];

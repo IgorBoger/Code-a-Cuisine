@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../app.routes';
-import { GenerateRecipe } from '../recipe-generator/generate-recipe/generate-recipe';
+import { IngredientsPage } from '../recipe-generator/ingredients/ingredients-page';
 import { Home } from './home';
 
 /** Provides the application routes for every hero fixture that renders RouterLink. */
@@ -32,7 +32,7 @@ it('opens the recipe generator from the hero', async () => {
   button.click();
   await harness.fixture.whenStable();
   expect(TestBed.inject(Router).url).toBe('/generate-recipe');
-  expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(GenerateRecipe);
+  expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(IngredientsPage);
 });
 
 /** Keeps the plate order shared by the three-dish and widescreen layouts. */

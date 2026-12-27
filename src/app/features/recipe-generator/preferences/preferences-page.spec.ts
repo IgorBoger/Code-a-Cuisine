@@ -3,8 +3,8 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../../app.routes';
 import { IngredientStorage } from '../../../core/services/ingredient-storage';
-import { GenerateRecipe } from '../generate-recipe/generate-recipe';
-import { Preferences } from './preferences';
+import { IngredientsPage } from '../ingredients/ingredients-page';
+import { PreferencesPage } from './preferences-page';
 
 const pasta = { name: 'Pasta', amount: 100, unit: 'gram' } as const;
 
@@ -26,12 +26,12 @@ afterEach(() => {
 });
 
 /**
- * Checks the standalone Preferences page and the destination of its back link.
+ * Checks the standalone preferences page and the destination of its back link.
  * @returns {Promise<void>} Resolves after checking the rendered link.
  */
 it('renders the Ingredients link on the preferences route', async () => {
   const harness = await RouterTestingHarness.create();
-  await harness.navigateByUrl('/preferences', Preferences);
+  await harness.navigateByUrl('/preferences', PreferencesPage);
   const link = harness.routeNativeElement!.querySelector('a.back-link')!;
   expect(link.textContent).toContain('Ingredients');
   expect(link.getAttribute('href')).toBe('/generate-recipe');
@@ -47,6 +47,6 @@ it('returns to the generator with the saved ingredient', async () => {
   await harness.fixture.whenStable();
   expect(TestBed.inject(Router).url).toBe('/generate-recipe');
   const generator = harness.routeDebugElement!.componentInstance;
-  expect(generator).toBeInstanceOf(GenerateRecipe);
+  expect(generator).toBeInstanceOf(IngredientsPage);
   expect(generator.ingredients).toEqual([pasta]);
 });

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import type { Ingredient } from '../../../core/models/ingredient';
+import type { Ingredient } from '../../../../../core/models/ingredient';
 import { IngredientList } from './ingredient-list';
 
 /**

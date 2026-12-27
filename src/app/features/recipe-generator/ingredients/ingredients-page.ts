@@ -2,16 +2,16 @@ import { Component, viewChild, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Ingredient } from '../../../core/models/ingredient';
 import { IngredientStorage } from '../../../core/services/ingredient-storage';
-import { IngredientInput } from '../ingredient-input/ingredient-input';
-import { IngredientList } from '../ingredient-list/ingredient-list';
+import { IngredientInput } from './components/ingredient-input/ingredient-input';
+import { IngredientList } from './components/ingredient-list/ingredient-list';
 
 @Component({
   imports: [IngredientInput, IngredientList, RouterLink],
-  selector: 'app-generate-recipe',
-  styleUrls: ['./generate-recipe.scss', './mobile-generate-recipe.scss'],
-  templateUrl: './generate-recipe.html',
+  selector: 'app-ingredients-page',
+  styleUrls: ['./ingredients-page.scss', './mobile-ingredients-page.scss'],
+  templateUrl: './ingredients-page.html',
 })
-export class GenerateRecipe {
+export class IngredientsPage {
   private readonly ingredientStorage = inject(IngredientStorage);
 
   ingredients: Ingredient[] = this.ingredientStorage.loadIngredients();

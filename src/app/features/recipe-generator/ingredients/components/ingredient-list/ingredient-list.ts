@@ -1,6 +1,6 @@
 import { afterNextRender, Component, inject, Injector, input, output, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import type { Ingredient } from '../../../core/models/ingredient';
+import type { Ingredient } from '../../../../../core/models/ingredient';
 
 @Component({
   imports: [ReactiveFormsModule],

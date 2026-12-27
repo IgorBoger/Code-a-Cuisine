@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
-import { Preferences } from '../preferences/preferences';
+import { PreferencesPage } from '../../preferences-page';
 import { PreferenceCounter } from './preference-counter';
 
 /**
@@ -62,11 +62,11 @@ it('updates the displayed unit when the value changes', () => {
 
 /**
  * Renders both counters with the bindings used on the preferences page.
- * @returns {ComponentFixture<Preferences>} Rendered preferences for button interaction tests.
+ * @returns {ComponentFixture<PreferencesPage>} Rendered preferences for button interaction tests.
  */
-function renderPreferences(): ComponentFixture<Preferences> {
+function renderPreferences(): ComponentFixture<PreferencesPage> {
   TestBed.configureTestingModule({ providers: [provideRouter([])] });
-  const fixture = TestBed.createComponent(Preferences);
+  const fixture = TestBed.createComponent(PreferencesPage);
   fixture.detectChanges();
   return fixture;
 }
@@ -94,13 +94,13 @@ function checkLimits(unit: string, max: number): void {
 
 /**
  * Clicks once beyond the allowed range to exercise the disabled button.
- * @param {ComponentFixture<Preferences>} fixture - Rendered parent with both counters.
+ * @param {ComponentFixture<PreferencesPage>} fixture - Rendered parent with both counters.
  * @param {HTMLButtonElement} button - Increment or decrement control.
  * @param {number} clicks - Number of attempted clicks.
  * @returns {void} Refreshes the bindings after each click.
  */
 function moveToLimit(
-  fixture: ComponentFixture<Preferences>,
+  fixture: ComponentFixture<PreferencesPage>,
   button: HTMLButtonElement,
   clicks: number,
 ): void {
@@ -161,11 +161,11 @@ it('updates portions and cooks independently', () => {
 
 /**
  * Locates a counter button by its accessible name.
- * @param {ComponentFixture<Preferences>} fixture - Rendered preferences page.
+ * @param {ComponentFixture<PreferencesPage>} fixture - Rendered preferences page.
  * @param {string} label - Accessible button name.
  * @returns {HTMLButtonElement} Matching control.
  */
-function findButton(fixture: ComponentFixture<Preferences>, label: string): HTMLButtonElement {
+function findButton(fixture: ComponentFixture<PreferencesPage>, label: string): HTMLButtonElement {
   const host: HTMLElement = fixture.nativeElement;
   return host.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
 }

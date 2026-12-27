@@ -5,9 +5,9 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { vi } from 'vitest';
 import { routes } from '../../../app.routes';
 import { IngredientStorage } from '../../../core/services/ingredient-storage';
-import { IngredientInput } from '../ingredient-input/ingredient-input';
-import { Preferences } from '../preferences/preferences';
-import { GenerateRecipe } from './generate-recipe';
+import { IngredientInput } from './components/ingredient-input/ingredient-input';
+import { PreferencesPage } from '../preferences/preferences-page';
+import { IngredientsPage } from './ingredients-page';
 
 const storageKey = 'code-a-cuisine-ingredients';
 
@@ -34,9 +34,9 @@ afterEach(clearDraft);
  * @returns {Promise<void>} Resolves after the component has rendered and been verified.
  */
 it('creates the recipe generator', async () => {
-  const fixture = TestBed.createComponent(GenerateRecipe);
+  const fixture = TestBed.createComponent(IngredientsPage);
   await fixture.whenStable();
-  expect(fixture.componentInstance).toBeInstanceOf(GenerateRecipe);
+  expect(fixture.componentInstance).toBeInstanceOf(IngredientsPage);
 });
 
 const pasta = { name: 'Pasta', amount: 100, unit: 'gram' } as const;
@@ -48,7 +48,7 @@ const milk = { name: 'Milk', amount: 100, unit: 'ml' } as const;
  */
 it('opens preferences through Next step after adding an ingredient', async () => {
   const harness = await RouterTestingHarness.create();
-  await harness.navigateByUrl('/generate-recipe', GenerateRecipe);
+  await harness.navigateByUrl('/generate-recipe', IngredientsPage);
   const page = harness.routeNativeElement!;
   expect(page.querySelector('.next-step')).toBeNull();
   const form = harness.routeDebugElement!.query(By.directive(IngredientInput));
@@ -57,7 +57,7 @@ it('opens preferences through Next step after adding an ingredient', async () =>
   page.querySelector<HTMLButtonElement>('.next-step')!.click();
   await harness.fixture.whenStable();
   expect(TestBed.inject(Router).url).toBe('/preferences');
-  expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(Preferences);
+  expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(PreferencesPage);
 });
 
 /**
@@ -65,7 +65,7 @@ it('opens preferences through Next step after adding an ingredient', async () =>
  * @returns {void} Verifies that the generator skips the storage call.
  */
 it('skips saving when the ingredient is already absent', () => {
-  const fixture = TestBed.createComponent(GenerateRecipe);
+  const fixture = TestBed.createComponent(IngredientsPage);
   const save = vi.spyOn(TestBed.inject(IngredientStorage), 'saveIngredients');
   fixture.componentInstance.removeIngredient(pasta);
   expect(save).not.toHaveBeenCalled();
@@ -77,17 +77,17 @@ it('skips saving when the ingredient is already absent', () => {
  * @returns {void} Checks order, duplicate protection and deletion across page visits.
  */
 it('restores saved ingredients and persists deletions across visits', () => {
-  const first = TestBed.createComponent(GenerateRecipe);
+  const first = TestBed.createComponent(IngredientsPage);
   first.detectChanges();
   first.componentInstance.addIngredient(pasta);
   first.componentInstance.addIngredient(milk);
   first.componentInstance.addIngredient({ ...pasta, name: 'PASTA', amount: 200 });
   first.destroy();
-  const second = TestBed.createComponent(GenerateRecipe);
+  const second = TestBed.createComponent(IngredientsPage);
   expect(second.componentInstance.ingredients).toEqual([milk, pasta]);
   second.componentInstance.removeIngredient(milk);
   second.destroy();
-  expect(TestBed.createComponent(GenerateRecipe).componentInstance.ingredients).toEqual([pasta]);
+  expect(TestBed.createComponent(IngredientsPage).componentInstance.ingredients).toEqual([pasta]);
 });
 
 /**
@@ -95,7 +95,7 @@ it('restores saved ingredients and persists deletions across visits', () => {
  * @returns {void} Verifies the parent array and its ordering.
  */
 it('receives complete ingredients from the input, newest first', () => {
-  const fixture = TestBed.createComponent(GenerateRecipe);
+  const fixture = TestBed.createComponent(IngredientsPage);
   fixture.detectChanges();
   const child = fixture.debugElement.query(By.directive(IngredientInput));
   const form = child.injector.get(IngredientInput);
@@ -114,7 +114,7 @@ it('receives complete ingredients from the input, newest first', () => {
  * @returns {void} Verifies case-insensitive matching and the feedback text.
  */
 it('preserves both the original row and the attempted quantity on duplicates', () => {
-  const fixture = TestBed.createComponent(GenerateRecipe);
+  const fixture = TestBed.createComponent(IngredientsPage);
   fixture.detectChanges();
   const child = fixture.debugElement.query(By.directive(IngredientInput));
   const form = child.injector.get(IngredientInput);
@@ -133,7 +133,7 @@ it('preserves both the original row and the attempted quantity on duplicates', (
  * @returns {void} Verifies that only removing the final row hides the next step.
  */
 it('keeps the next step visible until the last ingredient is removed', () => {
-  const fixture = TestBed.createComponent(GenerateRecipe);
+  const fixture = TestBed.createComponent(IngredientsPage);
   const host: HTMLElement = fixture.nativeElement;
   fixture.componentInstance.ingredients = [pasta, milk];
   fixture.detectChanges();
@@ -152,7 +152,7 @@ it('keeps the next step visible until the last ingredient is removed', () => {
  * @returns {void} Verifies that no empty storage entry remains.
  */
 it('clears the draft after removing the last ingredient', () => {
-  const fixture = TestBed.createComponent(GenerateRecipe);
+  const fixture = TestBed.createComponent(IngredientsPage);
   fixture.detectChanges();
   fixture.componentInstance.addIngredient(pasta);
   expect(localStorage.getItem(storageKey)).not.toBeNull();
@@ -162,11 +162,11 @@ it('clears the draft after removing the last ingredient', () => {
 
 /**
  * Opens a saved row in the generator so keyboard tests use real component bindings.
- * @returns {ComponentFixture<GenerateRecipe>} Generator with the Pasta editor open.
+ * @returns {ComponentFixture<IngredientsPage>} Generator with the Pasta editor open.
  */
 function openEditor() {
   localStorage.setItem(storageKey, JSON.stringify([milk, pasta]));
-  const fixture = TestBed.createComponent(GenerateRecipe);
+  const fixture = TestBed.createComponent(IngredientsPage);
   fixture.detectChanges();
   const host: HTMLElement = fixture.nativeElement;
   host.querySelector<HTMLButtonElement>('[aria-label="Edit Pasta"]')?.click();
