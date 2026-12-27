@@ -50,3 +50,44 @@ it('returns to the generator with the saved ingredient', async () => {
   expect(generator).toBeInstanceOf(IngredientsPage);
   expect(generator.ingredients).toEqual([pasta]);
 });
+
+/**
+ * Checks that opening the page does not preselect any preference.
+ * @returns {void} Verifies both the form model and the rendered radio buttons.
+ */
+it('starts with three empty controls and no selected options', () => {
+  const fixture = TestBed.createComponent(PreferencesPage);
+  fixture.detectChanges();
+  expect(fixture.componentInstance.preferencesForm.getRawValue()).toEqual({
+    cookingTime: '',
+    cuisine: '',
+    dietPreferences: '',
+  });
+  expect(fixture.nativeElement.querySelector('input:checked')).toBeNull();
+});
+
+const groups = [
+  ['cookingTime', ['quick', 'medium', 'complex']],
+  ['cuisine', ['german', 'italian', 'indian', 'japanese', 'gourmet', 'fusion']],
+  ['dietPreferences', ['vegetarian', 'vegan', 'keto', 'no-preferences']],
+] as const;
+
+for (const [name, options] of groups) {
+  /**
+   * Exercises each radio button against an already populated form.
+   * @returns {void} Checks that only the targeted preference changes.
+   */
+  it(`updates only ${name} when the selection changes`, () => {
+    const fixture = TestBed.createComponent(PreferencesPage);
+    const root: HTMLElement = fixture.nativeElement;
+    const form = fixture.componentInstance.preferencesForm;
+    const initial = { cookingTime: 'medium', cuisine: 'italian', dietPreferences: 'vegan' };
+    form.setValue(initial);
+    fixture.detectChanges();
+    for (const value of options) {
+      root.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`)!.click();
+      expect(form.getRawValue()).toEqual({ ...initial, [name]: value });
+      expect(root.querySelectorAll('input:checked')).toHaveLength(3);
+    }
+  });
+}
