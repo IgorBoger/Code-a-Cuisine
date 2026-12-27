@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { vi } from 'vitest';
+import { PreferencesStorage } from '../../../core/services/preferences-storage';
 import { routes } from '../../../app.routes';
 import { IngredientStorage } from '../../../core/services/ingredient-storage';
 import { IngredientsPage } from '../ingredients/ingredients-page';
@@ -13,6 +15,7 @@ const pasta = { name: 'Pasta', amount: 100, unit: 'gram' } as const;
  * @returns {void} Makes the draft available to the generator on return.
  */
 beforeEach(() => {
+  localStorage.removeItem('preferences');
   TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   TestBed.inject(IngredientStorage).saveIngredients([pasta]);
 });
@@ -22,6 +25,8 @@ beforeEach(() => {
  * @returns {void} Removes the test draft.
  */
 afterEach(() => {
+  vi.restoreAllMocks();
+  localStorage.removeItem('preferences');
   TestBed.inject(IngredientStorage).saveIngredients([]);
 });
 
@@ -59,6 +64,8 @@ it('starts with three empty controls and no selected options', () => {
   const fixture = TestBed.createComponent(PreferencesPage);
   fixture.detectChanges();
   expect(fixture.componentInstance.preferencesForm.getRawValue()).toEqual({
+    portions: 2,
+    cooks: 1,
     cookingTime: '',
     cuisine: '',
     dietPreferences: '',
@@ -72,6 +79,14 @@ const groups = [
   ['dietPreferences', ['vegetarian', 'vegan', 'keto', 'no-preferences']],
 ] as const;
 
+const initialPreferences = {
+  portions: 4,
+  cooks: 2,
+  cookingTime: 'medium',
+  cuisine: 'italian',
+  dietPreferences: 'vegan',
+} as const;
+
 for (const [name, options] of groups) {
   /**
    * Exercises each radio button against an already populated form.
@@ -81,13 +96,45 @@ for (const [name, options] of groups) {
     const fixture = TestBed.createComponent(PreferencesPage);
     const root: HTMLElement = fixture.nativeElement;
     const form = fixture.componentInstance.preferencesForm;
-    const initial = { cookingTime: 'medium', cuisine: 'italian', dietPreferences: 'vegan' };
-    form.setValue(initial);
+    form.setValue(initialPreferences);
     fixture.detectChanges();
     for (const value of options) {
       root.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`)!.click();
-      expect(form.getRawValue()).toEqual({ ...initial, [name]: value });
+      expect(form.getRawValue()).toEqual({ ...initialPreferences, [name]: value });
       expect(root.querySelectorAll('input:checked')).toHaveLength(3);
     }
   });
 }
+
+/**
+ * Restores all controls before subscribing to subsequent changes.
+ * @returns {void} Verifies that opening a saved draft does not overwrite it.
+ */
+it('restores a saved form without saving it again', () => {
+  const storage = TestBed.inject(PreferencesStorage);
+  storage.savePreferences(initialPreferences);
+  const save = vi.spyOn(storage, 'savePreferences');
+  const fixture = TestBed.createComponent(PreferencesPage);
+  fixture.detectChanges();
+  expect(fixture.componentInstance.preferencesForm.getRawValue()).toEqual(initialPreferences);
+  expect(fixture.nativeElement.querySelectorAll('input:checked')).toHaveLength(3);
+  expect(save).not.toHaveBeenCalled();
+});
+
+/**
+ * Changes both counters and a radio button through the rendered page.
+ * @returns {void} Checks the stored snapshot after each interaction.
+ */
+it('saves counters and choices immediately', () => {
+  const fixture = TestBed.createComponent(PreferencesPage);
+  fixture.detectChanges();
+  const root: HTMLElement = fixture.nativeElement;
+  const storage = TestBed.inject(PreferencesStorage);
+  const buttons = root.querySelectorAll<HTMLButtonElement>('.increase');
+  buttons[0].click();
+  expect(storage.loadPreferences()?.portions).toBe(3);
+  buttons[1].click();
+  expect(storage.loadPreferences()?.cooks).toBe(2);
+  root.querySelector<HTMLInputElement>('input[value="italian"]')!.click();
+  expect(storage.loadPreferences()?.cuisine).toBe('italian');
+});

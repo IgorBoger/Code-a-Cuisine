@@ -14,7 +14,8 @@
     <div class="counters">
       <app-preference-counter
         label="How many portions you need?"
-        [(value)]="portions"
+        [value]="preferencesForm.controls.portions.value"
+        (valueChange)="preferencesForm.controls.portions.setValue($event)"
         [min]="1"
         [max]="12"
         singular="Portion"
@@ -23,7 +24,8 @@
 
       <app-preference-counter
         label="How many are cooking?"
-        [(value)]="cooks"
+        [value]="preferencesForm.controls.cooks.value"
+        (valueChange)="preferencesForm.controls.cooks.setValue($event)"
         [min]="1"
         [max]="3"
         singular="Person"

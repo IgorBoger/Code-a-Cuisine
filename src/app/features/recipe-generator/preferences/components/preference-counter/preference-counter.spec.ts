@@ -6,6 +6,14 @@ import { PreferencesPage } from '../../preferences-page';
 import { PreferenceCounter } from './preference-counter';
 
 /**
+ * Prevents saved counter values from affecting the next test.
+ * @returns {void} Clears only the preferences draft.
+ */
+afterEach(() => {
+  localStorage.removeItem('preferences');
+});
+
+/**
  * Renders both counters with the actual inputs from the preferences page.
  * @returns {void} Verifies the two initial values, labels and configured limits.
  */
