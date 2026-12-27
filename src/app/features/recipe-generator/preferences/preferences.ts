@@ -8,4 +8,7 @@ import { PreferenceCounter } from '../preference-counter/preference-counter';
   styleUrl: './preferences.scss',
   templateUrl: './preferences.html',
 })
-export class Preferences {}
+export class Preferences {
+  portions = 2;
+  cooks = 1;
+}

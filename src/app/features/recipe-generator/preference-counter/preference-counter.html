@@ -1,14 +1,26 @@
 <div class="counter" role="group" [attr.aria-label]="label()">
   <p>{{ label() }}</p>
   <div class="controls">
-    <button type="button" disabled [attr.aria-label]="'Decrease ' + plural()">
+    <button
+      type="button"
+      class="decrease"
+      [disabled]="value() <= min()"
+      [attr.aria-label]="'Decrease ' + plural()"
+      (click)="decrement()"
+    >
       <img src="assets/icons/counter-minus.png" width="20" height="20" alt="" />
     </button>
     <span class="quantity"
       ><span class="value">{{ value() }}</span
       >&ngsp;{{ value() === 1 ? singular() : plural() }}</span
     >
-    <button type="button" disabled [attr.aria-label]="'Increase ' + plural()">
+    <button
+      type="button"
+      class="increase"
+      [disabled]="value() >= max()"
+      [attr.aria-label]="'Increase ' + plural()"
+      (click)="increment()"
+    >
       <img src="assets/icons/counter-plus.png" width="20" height="20" alt="" />
     </button>
   </div>
