@@ -1,3 +1,6 @@
 <fieldset class="preference-group">
-  <legend>{{ label() }}</legend>
+  <legend><ng-content select="img" />{{ label() }}</legend>
+  <div class="options">
+    <ng-content />
+  </div>
 </fieldset>
