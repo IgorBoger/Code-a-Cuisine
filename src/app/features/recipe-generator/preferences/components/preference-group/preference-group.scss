@@ -20,3 +20,20 @@
   flex-wrap: wrap;
   gap: 16px 20px;
 }
+
+@media (max-width: 768px) {
+  .preference-group legend {
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .options:has(small) {
+    column-gap: 12px;
+  }
+}
+
+@media (max-width: 359px) {
+  .options:has(small) {
+    column-gap: 8px;
+  }
+}

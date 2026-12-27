@@ -11,6 +11,10 @@
   text-decoration: none;
   cursor: pointer;
 
+  p {
+    margin: 0;
+  }
+
   &:hover {
     color: rgba(5, 94, 5, 1);
   }
@@ -23,7 +27,7 @@
 
 h1 {
   margin: 56px 0;
-  font-size: 28px;
+  font-size: clamp(24px, 20px + 1vw, 28px);
   font-weight: 600;
   line-height: 1;
   text-align: center;
@@ -76,6 +80,10 @@ h1 {
     line-height: 20px;
   }
 
+  &:has(small) span {
+    padding-inline: clamp(4px, 10vw - 28px, 12px);
+  }
+
   small {
     color: rgba(35, 85, 21, 1);
     font-size: 14px;
@@ -105,7 +113,7 @@ h1 {
   background-color: rgba(57, 96, 57, 1);
   color: rgba(250, 240, 230, 1);
   font: inherit;
-  font-size: 24px;
+  font-size: clamp(16px, 8px + 2vw, 24px);
   font-weight: 600;
   line-height: 1;
   text-align: center;

@@ -7,7 +7,7 @@ import { ValidationDialog } from './components/validation-dialog/validation-dial
 @Component({
   imports: [RouterLink, PreferenceCounter, PreferenceGroup, ValidationDialog],
   selector: 'app-preferences-page',
-  styleUrl: './preferences-page.scss',
+  styleUrls: ['./preferences-page.scss', './mobile-preferences-page.scss'],
   templateUrl: './preferences-page.html',
 })
 export class PreferencesPage {
